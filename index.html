@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name='viewport' content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Vitalbox — Bus de Interoperabilidad en Salud. Conectamos sistemas de salud, empoderamos pacientes y cumplimos normativas colombianas." />
+
+    <link rel="shortcut icon" type="image/png" href="assets/img/logo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'ubuntu': ['Ubuntu', 'sans-serif'] },
+            colors: {
+              vb: {
+                blue: '#0086E5',
+                'blue-light': '#73c0ff',
+                cyan: '#2dedfc',
+                purple: '#7812EE',
+                'purple-dark': '#1A0847',
+                'purple-grad': '#9B358F',
+                orange: '#f47e20',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom Styles -->
+    <link href="assets/styles/main.css" rel="stylesheet">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6Le-1qAkAAAAALvVC7ll3cQK_Am3JpI5GJsI-KHk"></script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1229678067683224');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1229678067683224&ev=PageView&noscript=1"/></noscript>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G26X9BGRJQ"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G26X9BGRJQ');</script>
+
+    <title>Vitalbox — Bus de Interoperabilidad en Salud</title>
+</head>
+<body class="font-ubuntu">
+
+<!-- ============================================ -->
+<!-- BACKGROUND SHAPES (Parallax) -->
+<!-- ============================================ -->
+<div class="bg-shapes">
+    <svg class="bg-shape shape-1" data-parallax="0.6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462.8 512.1">
+        <defs>
+            <linearGradient id="gs1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--shape-gradient-1);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:var(--shape-gradient-2);stop-opacity:0.3" />
+            </linearGradient>
+        </defs>
+        <path d="M426.2,101.1L268,9.8c-22.7-13-50.5-13-73.1,0L36.5,101.5C13.9,114.5,0,138.7,0,164.7v183.1c0,26.1,13.9,50.3,36.6,63.3l158.3,91.3c22.7,13,50.6,13,73.1,0l158.4-91.7c22.6-13,36.5-37.2,36.5-63.2V164.3C462.8,138.2,448.9,114.1,426.2,101.1z" fill="url(#gs1)"/>
+    </svg>
+    <svg class="bg-shape shape-2" data-parallax="0.4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252.8 279.8">
+        <defs>
+            <linearGradient id="gs2" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--shape-gradient-2);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:var(--shape-gradient-1);stop-opacity:0.3" />
+            </linearGradient>
+        </defs>
+        <path d="M146.4,274.4c-12.4,7.2-27.6,7.1-40,0l-86.4-50C7.6,217.3,0,204.1,0,189.8l0-99.9c0-14.3,7.6-27.5,20-34.6l86.4-49.8c12.4-7.2,27.6-7.1,40,0l86.4,50c12.4,7.2,20,20.4,20,34.7l0,99.9c0,14.3-7.6,27.5-20,34.6L146.4,274.4z" fill="url(#gs2)"/>
+    </svg>
+</div>
+
+<!-- ============================================ -->
+<!-- MODAL -->
+<!-- ============================================ -->
+<div id="myModal" class="modal" style="display:none;">
+    <span class="close">&times;</span>
+    <a href="https://app.myvitalbox.com" target="_blank">
+        <img class="modal-content" src="assets/img/vitalbot-signup.png" alt="Vitalbox">
+    </a>
+</div>
+
+<!-- ============================================ -->
+<!-- NAV -->
+<!-- ============================================ -->
+<nav class="nav" id="navbar">
+    <div class="nav-inner">
+        <a href="./" class="nav-brand">
+            <svg class="brand" enable-background="new 0 0 300 57" version="1.1" viewBox="0 0 300 57" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+                <path class="brand-text" d="m43.8 56.2h8.5v-40.3h-8.5v40.3zm0-46.9h8.5v-9.3h-8.5v9.3zm-23.5 39.7l-11.5-33.1h-8.8l15.4 40.3h9.1l15.4-40.3h-8l-11.6 33.1zm58.7-0.6c-1.1 0.4-2.2 0.6-3.4 0.6s-2.2-0.3-3-1c-0.8-0.6-1.2-1.7-1.2-3.1v-22.4h8.8v-6.5h-8.8v-13.3h-8.5v13.2h-5.4v6.5h5.4v25.2c0 1.6 0.3 3 0.8 4.2s1.2 2.1 2.1 2.8 1.9 1.3 3.1 1.6c1.2 0.4 2.4 0.5 3.7 0.5 2.2 0 4.2-0.3 6.1-1 1.9-0.6 3.4-1.2 4.5-1.7l-1.8-6.7c-0.6 0.4-1.4 0.7-2.4 1.1zm108.1-26.8c-1.6-1.9-3.5-3.5-5.7-4.6-2.2-1.2-4.6-1.7-7.3-1.7-3.2 0-6 0.7-8.4 2.2s-4.4 3.5-6 6.1v-23.6h-8.5v56.2h7.5v-7.3c1.4 2.5 3.4 4.4 5.9 5.9s5.3 2.2 8.4 2.2c2.7 0 5.2-0.5 7.5-1.6s4.3-2.6 6-4.4c1.7-1.9 3-4.1 4-6.6s1.5-5.2 1.5-8.1c0-2.8-0.4-5.4-1.3-8-0.8-2.5-2-4.8-3.6-6.7zm-4.6 19.8c-0.6 1.6-1.5 3-2.6 4.3-1.1 1.2-2.4 2.2-4 3-1.5 0.7-3.2 1.1-5.1 1.1-1.1 0-2.2-0.2-3.4-0.6s-2.3-0.9-3.3-1.7c-1.1-0.7-2-1.6-2.7-2.5-0.8-0.9-1.3-2-1.6-3.2v-10.6c0.6-1.2 1.2-2.3 2-3.3 0.8-1.1 1.7-2 2.7-2.8s2.1-1.4 3.2-1.9c1.2-0.5 2.4-0.7 3.7-0.7 1.7 0 3.3 0.4 4.8 1.2s2.7 1.8 3.8 3c1.1 1.3 1.9 2.7 2.5 4.4s0.9 3.4 0.9 5.2-0.3 3.5-0.9 5.1zm-38.1 7.5c-0.8 0.2-1.4 0.3-2 0.3-1.4 0-2.5-0.4-3.2-1.3-0.8-0.8-1.2-2-1.2-3.5v-44.4h-8.5v47.7c0 2.9 0.8 5.2 2.5 6.8 1.6 1.6 3.9 2.4 6.9 2.4 1.3 0 2.8-0.2 4.5-0.5s3.2-0.8 4.4-1.3l-1.2-6.9c-0.7 0.2-1.4 0.5-2.2 0.7zm-23.4-2.7v-14.6c0-5.3-1.5-9.3-4.6-12.2-3.1-2.8-7.4-4.2-12.9-4.2-5.6 0-11 1.7-16.2 5.2l2.6 5.4c2.2-1.5 4.4-2.6 6.4-3.4 2.1-0.8 4.2-1.2 6.4-1.2 3.2 0 5.6 0.8 7.3 2.5s2.5 4 2.5 7v2.8c-1.5-0.6-3.2-1-5-1.3s-3.7-0.5-5.6-0.5c-2.5 0-4.8 0.3-6.9 0.9s-3.9 1.5-5.4 2.6-2.7 2.5-3.5 4-1.2 3.3-1.2 5.2c0 1.8 0.3 3.5 1 5s1.6 2.9 2.8 4 2.6 2 4.3 2.7c1.7 0.6 3.5 1 5.4 1 3 0 5.9-0.6 8.5-1.9s4.9-3.1 6.7-5.4l0.2 2.5c0.2 1.3 0.7 2.3 1.6 3.1 0.8 0.8 2.1 1.2 3.7 1.3 0.6 0 1.2 0 1.9-0.1s1.4-0.2 2.3-0.3v-7.3c-0.9-0.1-1.5-0.3-1.8-0.7-0.4-0.4-0.5-1.1-0.5-2.1zm-8.5-2.6c0 1-0.5 2-1.6 2.9-1 1.3-2.5 2.4-4.3 3.1s-3.8 1.1-5.8 1.1c-2.3 0-4.2-0.7-5.7-2-1.5-1.4-2.2-3-2.2-5 0-2.2 1-3.9 2.9-5.2s4.4-2 7.4-2c1.5 0 3.1 0.2 4.7 0.5s3.1 0.7 4.6 1.3v5.3zm160.7-27.7h-8.8l-9.6 56.2h8.8l9.6-56.2z" fill="#ffffff"/>
+                <path class="brand-symbol" d="m231.3 22.5l-11.1-6.4c-2.5-1.4-5.8-1.4-8.3 0l-11.2 6.4c-2.6 1.5-4.3 4.2-4.3 7.2v12.6c0 3 1.7 5.7 4.3 7.2l11.1 6.4c1.3 0.7 2.7 1.1 4.2 1.1 1.4 0 2.9-0.4 4.1-1.1l11.1-6.4c2.6-1.5 4.2-4.2 4.2-7.2v-12.6c0.2-2.9-1.5-5.7-4.1-7.2zm-16.6-1.5c0.4-0.2 0.9-0.4 1.4-0.4s1 0.1 1.4 0.4l9.5 5.5-7.5 4.3c-2.3 1.3-5.1 1.3-7.4 0l-7.2-4.1 9.8-5.7zm-11.3 23.8c-0.9-0.5-1.8-1.4-1.8-2.4v-11l7.7 4.1c2.5 1.3 3.9 3.8 3.9 6.6v8l-9.8-5.3zm25 0l-10.1 5.7v-8.4c0-2.8 1.6-5.3 4-6.7l7.6-4.3v11.2c0.1 1.1-0.6 2-1.5 2.5z" fill="#0086E5"/>
+            </svg>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./" class="active">Inicio</a></li>
+            <li><a href="./interoperabilidad">Interoperabilidad</a></li>
+            <li><a href="./repositorio">Repositorio</a></li>
+            <li><a href="./servicios">Servicios</a></li>
+            <li><a href="./corporativo">Corporativo</a></li>
+            <li><a href="#contact">Contacto</a></li>
+            <li class="nav-access">
+                <button class="btn-access" id="accessBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Acceder <i class="fa-solid fa-chevron-down down-arrow"></i>
+                </button>
+                <div class="access-dropdown" id="accessDropdown">
+                    <a href="https://myvitalbox.com/" class="access-item">
+                        <div class="access-icon"><i class="fa-solid fa-user"></i></div>
+                        <div class="access-info">
+                            <span class="access-title">Usuarios</span>
+                            <span class="access-sub">Perfil de vida personal</span>
+                        </div>
+                    </a>
+                    <a href="https://app.myvitalbox.com/" class="access-item">
+                        <div class="access-icon"><i class="fa-solid fa-building"></i></div>
+                        <div class="access-info">
+                            <span class="access-title">Empresas</span>
+                            <span class="access-sub">Panel corporativo</span>
+                        </div>
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar modo claro/oscuro">
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- ============================================ -->
+<!-- HERO -->
+<!-- ============================================ -->
+<section class="hero">
+    <canvas id="heroParticles" class="hero-particles"></canvas>
+    <div class="hero-content">
+        <div class="hero-text" data-aos="fade-right" data-aos-duration="800">
+            <h1>Tu información de salud, <br><strong class="text-gradient">siempre contigo.</strong></h1>
+            <p>Vitalbox Health es una aplicación gratuita donde puedes guardar y gestionar tu información de salud en un perfil de vida de manera ágil, fácil y segura.</p>
+            <div class="hero-apps">
+                <a href="https://apps.apple.com/us/app/myvitalbox/id1473141787" target="_blank">
+                    <img src="assets/img/btn_appStore.png" alt="Descargar en App Store">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.vitalbox.myvitalbox&hl=es_CO&gl=US" target="_blank">
+                    <img src="assets/img/btn_googlePlay.png" alt="Descargar en Google Play">
+                </a>
+            </div>
+        </div>
+        <div class="hero-image" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+            <img src="assets/img/hero-home.webp" alt="Vitalbox Health App" width="476">
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- SERVICIOS — PERFIL DE VIDA -->
+<!-- ============================================ -->
+<section class="section" style="padding-top:40px;">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Empodérate de tu información clínica con tu <strong>perfil de vida.</strong></h2>
+            <p>Centraliza tu historia clínica, documentos, fórmulas y medicamentos en un solo lugar.</p>
+        </div>
+        <div class="services-grid">
+            <div class="card" data-aos="fade-up" data-aos-delay="0">
+                <div class="card-icon"><img src="assets/img/icons/perfil.svg" alt="Perfil de vida"></div>
+                <h3>Perfil de vida</h3>
+                <p>Tu historia clínica y datos de salud disponibles en todo momento, desde cualquier dispositivo.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><img src="assets/img/icons/documentos.svg" alt="Documentos"></div>
+                <h3>Escaneo de documentos</h3>
+                <p>Digitaliza tus documentos clínicos con tu celular y guárdalos de manera segura en la nube.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><img src="assets/img/icons/formulas.svg" alt="Fórmulas"></div>
+                <h3>Mis fórmulas</h3>
+                <p>Lleva contigo tus fórmulas médicas de forma ordenada, sencilla y siempre accesible.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><img src="assets/img/icons/medicamentos.svg" alt="Medicamentos"></div>
+                <h3>Mis medicamentos</h3>
+                <p>Organiza tus medicamentos y recibe alertas y notificaciones para no olvidar ninguna toma.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- BUS DE INTEROPERABILIDAD — Resumen -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-blue">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Somos un <strong>Bus de Interoperabilidad</strong> en Salud</h2>
+            <p>Conectamos sistemas de salud, centralizamos datos clínicos y garantizamos el intercambio seguro de información bajo normativa colombiana.</p>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metrics-row mb-24" data-aos="fade-up" data-aos-delay="100">
+            <div class="metric">
+                <div class="metric-value">15+</div>
+                <div class="metric-label">Sistemas de salud conectados</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">130+</div>
+                <div class="metric-label">Endpoints activos</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">40+</div>
+                <div class="metric-label">Procesos monitorizados 24/7</div>
+            </div>
+        </div>
+
+        <!-- Capabilities mini cards -->
+        <div class="interop-grid mb-24" data-aos="fade-up" data-aos-delay="200">
+            <div class="card" style="padding:20px;">
+                <h3 style="font-size:0.95rem;"><i class="fa-regular fa-calendar-check" style="color:var(--cyan);margin-right:8px;"></i>Agendamiento de citas</h3>
+                <p style="font-size:0.82rem;">Integración con sistemas de agendamiento médico para gestión de citas en tiempo real.</p>
+            </div>
+            <div class="card" style="padding:20px;">
+                <h3 style="font-size:0.95rem;"><i class="fa-solid fa-flask" style="color:var(--cyan);margin-right:8px;"></i>Resultados de laboratorio</h3>
+                <p style="font-size:0.82rem;">Recepción y envío de resultados clínicos, PDFs y datos granulares entre plataformas.</p>
+            </div>
+            <div class="card" style="padding:20px;">
+                <h3 style="font-size:0.95rem;"><i class="fa-solid fa-file-shield" style="color:var(--cyan);margin-right:8px;"></i>Autorizaciones (4OL)</h3>
+                <p style="font-size:0.82rem;">Consulta, solicitud y consumo de autorizaciones médicas integradas con CROME.</p>
+            </div>
+            <div class="card" style="padding:20px;">
+                <h3 style="font-size:0.95rem;"><i class="fa-solid fa-pills" style="color:var(--cyan);margin-right:8px;"></i>Dispensación de medicamentos</h3>
+                <p style="font-size:0.82rem;">Procesamiento de dispensación farmacéutica y gestión de fórmulas médicas (MIPRES).</p>
+            </div>
+            <div class="card" style="padding:20px;">
+                <h3 style="font-size:0.95rem;"><i class="fa-solid fa-file-invoice" style="color:var(--cyan);margin-right:8px;"></i>Reportes RIPS</h3>
+                <p style="font-size:0.82rem;">Generación y envío de Registros Individuales de Prestación de Servicios de Salud.</p>
+            </div>
+            <div class="card" style="padding:20px;">
+                <h3 style="font-size:0.95rem;"><i class="fa-solid fa-comment-medical" style="color:var(--cyan);margin-right:8px;"></i>Mensajería en salud</h3>
+                <p style="font-size:0.82rem;">Comunicación multicanal con pacientes vía Inconcert (oncología, diabetes, nefro, etc.).</p>
+            </div>
+        </div>
+
+        <!-- Normativas badges -->
+        <div class="flex-center flex-wrap gap-12 mb-24" data-aos="fade-up" data-aos-delay="300">
+            <span class="badge"><i class="fa-solid fa-check-circle"></i> Ley 2015 de 2020</span>
+            <span class="badge badge-blue"><i class="fa-solid fa-check-circle"></i> Resolución 1995 de 1999</span>
+            <span class="badge badge-cyan"><i class="fa-solid fa-check-circle"></i> Ley 1581 de 2012 — Habeas Data</span>
+            <span class="badge badge-orange"><i class="fa-solid fa-check-circle"></i> RDA — Registro de Actividades</span>
+            <span class="badge"><i class="fa-solid fa-check-circle"></i> MIPRES</span>
+            <span class="badge badge-blue"><i class="fa-solid fa-check-circle"></i> Estándares HL7 / FHIR</span>
+        </div>
+
+        <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+            <a href="./interoperabilidad" class="btn btn-outline" style="font-size:1rem;padding:12px 32px;">
+                Conoce nuestro Bus de Interoperabilidad <i class="fa-solid fa-arrow-right" style="margin-left:8px;"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- TESTIMONIALS -->
+<!-- ============================================ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Lo que dicen <strong>nuestros clientes</strong></h2>
+        </div>
+
+        <div style="position:relative;max-width:700px;margin:0 auto;" data-aos="zoom-in" data-aos-duration="600">
+
+            <!-- Slide 1 -->
+            <div class="testi-slide testimonial-card">
+                <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                <p class="quote-text">En Sies Salud trabajamos con Vitalbox como nuestro aliado tecnológico, ayudándonos a llevar a SIES a otro nivel.</p>
+                <div class="quote-author">
+                    <img src="assets/img/testimonials/alejandraCruz-blue.png" alt="Alejandra Cruz">
+                    <div>
+                        <h5>Alejandra María Cruz Leguizamón</h5>
+                        <h6>Líder Operación de Tecnología — Sies Salud</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testi-slide testimonial-card" style="display:none;">
+                <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                <p class="quote-text">Estamos satisfechos con los beneficios recibidos: innovación, optimización, confiabilidad. Resaltando el profesionalismo del talento humano.</p>
+                <div class="quote-author">
+                    <img src="assets/img/testimonials/monicaUsma-blue.png" alt="Mónica Usma">
+                    <div>
+                        <h5>Mónica Usma Sánchez</h5>
+                        <h6>Directora Técnica — Suplimed</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testi-slide testimonial-card" style="display:none;">
+                <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                <p class="quote-text">Vitalbox permite gestionar información en salud como agendas médicas, recordatorios de toma de medicamentos y reportes de ayudas diagnósticas.</p>
+                <div class="quote-author">
+                    <img src="assets/img/testimonials/luisEcheverria-blue.png" alt="Luis Echeverría">
+                    <div>
+                        <h5>Luis Fernando Echeverría Álvarez</h5>
+                        <h6>Usuario</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div class="testi-dots">
+                <button class="testi-dot active" data-index="0" aria-label="Testimonio 1"></button>
+                <button class="testi-dot" data-index="1" aria-label="Testimonio 2"></button>
+                <button class="testi-dot" data-index="2" aria-label="Testimonio 3"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FOOTER -->
+<!-- ============================================ -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Info -->
+            <div class="footer-info" data-aos="fade-right">
+                <h3><i class="fa-regular fa-envelope" style="color:var(--cyan);margin-right:8px;"></i> Contacto</h3>
+                <p><a href="mailto:info@vitalbox.co" style="color:var(--text-muted);">info@vitalbox.co</a></p>
+                <p><i class="fa-solid fa-phone-flip" style="color:var(--text-muted);margin-right:6px;"></i> (+57) (604) 516 77 70 Ext 1071</p>
+                <p><i class="fa-solid fa-mobile-screen-button" style="color:var(--text-muted);margin-right:6px;"></i> (+57) 314 615 26 81 / (+57) 301 702 71 00</p>
+                <p style="margin-top:16px;"><strong>Complejo Ruta N – Calle 67 Nº 52 – 20</strong><br>Torre A, Piso 4, Oficina 4014<br>Medellín – Colombia</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/company/vitalbox-s-a-s" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/vitalboxcolombia" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/vitalbox_health/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/channel/UCxHYQo-45vtQQNozd7Hz8mQ" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="footer-form" data-aos="fade-left">
+                <h3>¿Quieres contactarnos?</h3>
+                <h4>Ingresa la información a continuación:</h4>
+                <form action="https://servermvbx.myvitalbox.com/api/NotificacionesUsuario/enviarCorreoContacto" method="post" onsubmit="onSubmit(event)">
+                    <div class="form-row">
+                        <input id="name" type="text" placeholder="Nombre" required>
+                        <input id="email" type="email" placeholder="Email" required>
+                    </div>
+                    <input id="message" type="text" placeholder="Mensaje" required style="width:100%;margin-bottom:12px;">
+                    <div class="form-actions">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="checkbox" required>
+                            Estoy de acuerdo con las <a href="https://app.myvitalbox.com/habeas">Políticas de Privacidad</a>
+                        </label>
+                        <input type="submit" value="Enviar" class="submit-btn" disabled>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================ -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+<script src="assets/js/particles.js"></script>
+<script src="assets/js/main.js"></script>
+
+<!-- GSAP (mantenido para compatibilidad) -->
+<script src="assets/js/gsap.anim.js"></script>
+
+<!-- Bitrix24 -->
+<script>
+    (function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn.bitrix24.es/b7959689/crm/site_button/loader_3_uu6d5r.js');
+</script>
+</body>
+</html>

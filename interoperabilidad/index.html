@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name='viewport' content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Vitalbox — Bus de Interoperabilidad en Salud FHIR R4. Conectamos tu institución con la IHCE, RDA y MIPRES. Cumplimiento total de la normativa colombiana." />
+
+    <link rel="shortcut icon" type="image/png" href="../assets/img/logo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'ubuntu': ['Ubuntu', 'sans-serif'] },
+            colors: {
+              vb: {
+                blue: '#0086E5',
+                'blue-light': '#73c0ff',
+                cyan: '#2dedfc',
+                purple: '#7812EE',
+                'purple-dark': '#1A0847',
+                'purple-grad': '#9B358F',
+                orange: '#f47e20',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom Styles -->
+    <link href="../assets/styles/main.css" rel="stylesheet">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6Le-1qAkAAAAALvVC7ll3cQK_Am3JpI5GJsI-KHk"></script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1229678067683224');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1229678067683224&ev=PageView&noscript=1"/></noscript>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G26X9BGRJQ"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G26X9BGRJQ');</script>
+
+    <title>Vitalbox — Bus de Interoperabilidad en Salud | FHIR R4 · RDA · MIPRES</title>
+</head>
+<body class="font-ubuntu">
+
+<!-- ============================================ -->
+<!-- BACKGROUND SHAPES (Parallax) -->
+<!-- ============================================ -->
+<div class="bg-shapes">
+    <svg class="bg-shape shape-1" data-parallax="0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462.8 512.1">
+        <defs>
+            <linearGradient id="gs1i" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--shape-gradient-1);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:var(--shape-gradient-2);stop-opacity:0.3" />
+            </linearGradient>
+        </defs>
+        <path d="M426.2,101.1L268,9.8c-22.7-13-50.5-13-73.1,0L36.5,101.5C13.9,114.5,0,138.7,0,164.7v183.1c0,26.1,13.9,50.3,36.6,63.3l158.3,91.3c22.7,13,50.6,13,73.1,0l158.4-91.7c22.6-13,36.5-37.2,36.5-63.2V164.3C462.8,138.2,448.9,114.1,426.2,101.1z" fill="url(#gs1i)"/>
+    </svg>
+    <svg class="bg-shape shape-2" data-parallax="0.35" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252.8 279.8">
+        <defs>
+            <linearGradient id="gs2i" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--shape-gradient-2);stop-opacity:1" />
+                <stop offset="100%" style="stop-color:var(--shape-gradient-1);stop-opacity:0.3" />
+            </linearGradient>
+        </defs>
+        <path d="M146.4,274.4c-12.4,7.2-27.6,7.1-40,0l-86.4-50C7.6,217.3,0,204.1,0,189.8l0-99.9c0-14.3,7.6-27.5,20-34.6l86.4-49.8c12.4-7.2,27.6-7.1,40,0l86.4,50c12.4,7.2,20,20.4,20,34.7l0,99.9c0,14.3-7.6,27.5-20,34.6L146.4,274.4z" fill="url(#gs2i)"/>
+    </svg>
+</div>
+
+<div class="bg-particles"><canvas id="heroParticles"></canvas></div>
+
+<!-- ============================================ -->
+<!-- NAV -->
+<!-- ============================================ -->
+<nav class="nav scrolled" id="navbar">
+    <div class="nav-inner">
+        <a href="../" class="nav-brand">
+            <svg class="brand" enable-background="new 0 0 300 57" version="1.1" viewBox="0 0 300 57" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+                <path class="brand-text" d="m43.8 56.2h8.5v-40.3h-8.5v40.3zm0-46.9h8.5v-9.3h-8.5v9.3zm-23.5 39.7l-11.5-33.1h-8.8l15.4 40.3h9.1l15.4-40.3h-8l-11.6 33.1zm58.7-0.6c-1.1 0.4-2.2 0.6-3.4 0.6s-2.2-0.3-3-1c-0.8-0.6-1.2-1.7-1.2-3.1v-22.4h8.8v-6.5h-8.8v-13.3h-8.5v13.2h-5.4v6.5h5.4v25.2c0 1.6 0.3 3 0.8 4.2s1.2 2.1 2.1 2.8 1.9 1.3 3.1 1.6c1.2 0.4 2.4 0.5 3.7 0.5 2.2 0 4.2-0.3 6.1-1 1.9-0.6 3.4-1.2 4.5-1.7l-1.8-6.7c-0.6 0.4-1.4 0.7-2.4 1.1zm108.1-26.8c-1.6-1.9-3.5-3.5-5.7-4.6-2.2-1.2-4.6-1.7-7.3-1.7-3.2 0-6 0.7-8.4 2.2s-4.4 3.5-6 6.1v-23.6h-8.5v56.2h7.5v-7.3c1.4 2.5 3.4 4.4 5.9 5.9s5.3 2.2 8.4 2.2c2.7 0 5.2-0.5 7.5-1.6s4.3-2.6 6-4.4c1.7-1.9 3-4.1 4-6.6s1.5-5.2 1.5-8.1c0-2.8-0.4-5.4-1.3-8-0.8-2.5-2-4.8-3.6-6.7zm-4.6 19.8c-0.6 1.6-1.5 3-2.6 4.3-1.1 1.2-2.4 2.2-4 3-1.5 0.7-3.2 1.1-5.1 1.1-1.1 0-2.2-0.2-3.4-0.6s-2.3-0.9-3.3-1.7c-1.1-0.7-2-1.6-2.7-2.5-0.8-0.9-1.3-2-1.6-3.2v-10.6c0.6-1.2 1.2-2.3 2-3.3 0.8-1.1 1.7-2 2.7-2.8s2.1-1.4 3.2-1.9c1.2-0.5 2.4-0.7 3.7-0.7 1.7 0 3.3 0.4 4.8 1.2s2.7 1.8 3.8 3c1.1 1.3 1.9 2.7 2.5 4.4s0.9 3.4 0.9 5.2-0.3 3.5-0.9 5.1zm-38.1 7.5c-0.8 0.2-1.4 0.3-2 0.3-1.4 0-2.5-0.4-3.2-1.3-0.8-0.8-1.2-2-1.2-3.5v-44.4h-8.5v47.7c0 2.9 0.8 5.2 2.5 6.8 1.6 1.6 3.9 2.4 6.9 2.4 1.3 0 2.8-0.2 4.5-0.5s3.2-0.8 4.4-1.3l-1.2-6.9c-0.7 0.2-1.4 0.5-2.2 0.7zm-23.4-2.7v-14.6c0-5.3-1.5-9.3-4.6-12.2-3.1-2.8-7.4-4.2-12.9-4.2-5.6 0-11 1.7-16.2 5.2l2.6 5.4c2.2-1.5 4.4-2.6 6.4-3.4 2.1-0.8 4.2-1.2 6.4-1.2 3.2 0 5.6 0.8 7.3 2.5s2.5 4 2.5 7v2.8c-1.5-0.6-3.2-1-5-1.3s-3.7-0.5-5.6-0.5c-2.5 0-4.8 0.3-6.9 0.9s-3.9 1.5-5.4 2.6-2.7 2.5-3.5 4-1.2 3.3-1.2 5.2c0 1.8 0.3 3.5 1 5s1.6 2.9 2.8 4 2.6 2 4.3 2.7c1.7 0.6 3.5 1 5.4 1 3 0 5.9-0.6 8.5-1.9s4.9-3.1 6.7-5.4l0.2 2.5c0.2 1.3 0.7 2.3 1.6 3.1 0.8 0.8 2.1 1.2 3.7 1.3 0.6 0 1.2 0 1.9-0.1s1.4-0.2 2.3-0.3v-7.3c-0.9-0.1-1.5-0.3-1.8-0.7-0.4-0.4-0.5-1.1-0.5-2.1zm-8.5-2.6c0 1-0.5 2-1.6 2.9-1 1.3-2.5 2.4-4.3 3.1s-3.8 1.1-5.8 1.1c-2.3 0-4.2-0.7-5.7-2-1.5-1.4-2.2-3-2.2-5 0-2.2 1-3.9 2.9-5.2s4.4-2 7.4-2c1.5 0 3.1 0.2 4.7 0.5s3.1 0.7 4.6 1.3v5.3zm-104.3 2.7v-22.8h8.8v-6.5h-8.8v-5.7c0-1.8 0.2-3.1 0.7-4 0.5-0.9 1.5-1.4 3-1.4 0.8 0 1.8 0.1 3 0.4l0.8-6.9c-1.4-0.4-2.8-0.6-4.3-0.6-3.7 0-6.4 1.1-8.1 3.2-1.7 2.1-2.6 5.4-2.6 9.8v5.3h-5.8v6.5h5.8v22.7h8.5z"/>
+                <path class="brand-symbol" d="m231.3 22.5l-11.1-6.4c-2.5-1.4-5.8-1.4-8.3 0l-11.2 6.4c-2.6 1.5-4.3 4.2-4.3 7.2v12.6c0 3 1.7 5.7 4.3 7.2l11.1 6.4c1.3 0.7 2.7 1.1 4.2 1.1 1.4 0 2.9-0.4 4.1-1.1l11.1-6.4c2.6-1.5 4.2-4.2 4.2-7.2v-12.6c0.2-2.9-1.5-5.7-4.1-7.2zm-16.6-1.5c0.4-0.2 0.9-0.4 1.4-0.4s1 0.1 1.4 0.4l9.5 5.5-7.5 4.3c-2.3 1.3-5.1 1.3-7.4 0l-7.2-4.1 9.8-5.7zm-11.3 23.8c-0.9-0.5-1.8-1.4-1.8-2.4v-11l7.7 4.1c2.5 1.3 3.9 3.8 3.9 6.6v8l-9.8-5.3zm25 0l-10.1 5.7v-8.4c0-2.8 1.6-5.3 4-6.7l7.6-4.3v11.2c0.1 1.1-0.6 2-1.5 2.5z" fill="#0086E5"/>
+            </svg>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../">Inicio</a></li>
+            <li><a href="../interoperabilidad" class="active">Interoperabilidad</a></li>
+            <li><a href="../repositorio">Repositorio</a></li>
+            <li><a href="../servicios">Servicios</a></li>
+            <li><a href="../corporativo">Corporativo</a></li>
+            <li><a href="#contact">Contacto</a></li>
+            <li class="nav-access">
+                <button class="btn-access" id="accessBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Acceder <i class="fa-solid fa-chevron-down down-arrow"></i>
+                </button>
+                <div class="access-dropdown" id="accessDropdown">
+                    <a href="https://myvitalbox.com/" class="access-item">
+                        <div class="access-icon"><i class="fa-solid fa-user"></i></div>
+                        <div class="access-info">
+                            <span class="access-title">Usuarios</span>
+                            <span class="access-sub">Perfil de vida personal</span>
+                        </div>
+                    </a>
+                    <a href="https://app.myvitalbox.com/" class="access-item">
+                        <div class="access-icon"><i class="fa-solid fa-building"></i></div>
+                        <div class="access-info">
+                            <span class="access-title">Empresas</span>
+                            <span class="access-sub">Panel corporativo</span>
+                        </div>
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar modo claro/oscuro">
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Spacer for fixed nav -->
+<div style="height:80px;"></div>
+
+<!-- ============================================ -->
+<!-- HERO — Comercial con urgencia regulatoria -->
+<!-- ============================================ -->
+<section class="section" style="padding-bottom:30px;">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-network-wired"></i> Bus de Interoperabilidad en Salud</span>
+            <h1 style="font-size:2.8rem;font-weight:400;line-height:1.15;letter-spacing:-0.02em;max-width:820px;margin:0 auto 12px;">Conectamos <strong style="font-weight:700;">+15 sistemas de salud en Colombia</strong> con un motor moderno, seguro y con IA</h1>
+            <p style="font-size:1.1rem;max-width:660px;margin:0 auto 20px;"><strong style="color:var(--heading);">Vitalbox es el hub de integración</strong> que conecta EPS, IPS, laboratorios y sistemas de gobierno en tiempo real. Normalizamos datos clínicos, automatizamos flujos y garantizamos cumplimiento normativo sin cambiar tu infraestructura actual.</p>
+
+            <!-- Track record / value proposition -->
+            <div class="countdown-banner" data-aos="fade-up" data-aos-delay="100">
+                <div class="countdown-urgency">
+                    <i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i>
+                    <span><strong style="color:var(--heading);">+130 servicios en producción.</strong> Más de 15 instituciones de salud ya confían en Vitalbox como su capa de interoperabilidad. Resultados comprobados, implementación sin fricción.</span>
+                </div>
+                <div class="countdown-timer" style="gap:16px;">
+                    <div class="countdown-block">
+                        <span class="countdown-value">15+</span>
+                        <span class="countdown-label">Sistemas conectados</span>
+                    </div>
+                    <div class="countdown-block">
+                        <span class="countdown-value">4</span>
+                        <span class="countdown-label">Protocolos</span>
+                    </div>
+                    <div class="countdown-block">
+                        <span class="countdown-value">24/7</span>
+                        <span class="countdown-label">Monitoreo</span>
+                    </div>
+                </div>
+                <span style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;display:block;">Infraestructura probada con miles de transacciones clínicas diarias</span>
+            </div>
+
+            <div style="margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;" data-aos="fade-up" data-aos-delay="200">
+                <a href="#contact" class="btn btn-solid" style="font-size:1rem;padding:14px 36px;">
+                    <i class="fa-solid fa-rocket" style="margin-right:8px;"></i> Solicitar demostración
+                </a>
+                <a href="#rda-mipres" class="btn btn-outline" style="font-size:1rem;padding:14px 36px;">
+                    RDA y MIPRES <i class="fa-solid fa-arrow-down" style="margin-left:8px;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- EL PROBLEMA — Pain Points con urgencia -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-blue">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-orange mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-triangle-exclamation"></i> El punto de partida</span>
+            <h2>El mayor desafío de la salud en Colombia: <strong>datos que no fluyen</strong></h2>
+            <p>Sistemas aislados, plazos normativos que se vencen y una responsabilidad que recae en tu institución. El RDA ante la IHCE no es opcional — es obligatorio.</p>
+        </div>
+
+        <div class="problem-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="problem-card">
+                <div class="problem-number">10–15</div>
+                <h3>Sistemas de salud aislados</h3>
+                <p>Una clínica promedio maneja entre 10 y 15 sistemas distintos (HIS, laboratorio, farmacia, urgencias) que no se comunican entre sí. El resultado: datos fragmentados y procesos duplicados.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-number urgent">Urgente</div>
+                <h3>Plazo normativo vencido</h3>
+                <p>La Resolución 1888 de 2025 es clara: transmitir el RDA a la IHCE ya es <strong style="color:var(--orange);">obligatorio</strong> para todo prestador de salud. El momento de actuar fue ayer.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-number">100%</div>
+                <h3>Tú eres el responsable</h3>
+                <p>Así tu HIS no genere los RDA con la estructura exigida por MinSalud, <strong style="color:var(--heading);">la responsabilidad sigue siendo de tu institución</strong>. No del proveedor del software.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- ¿QUÉ ES UN BUS? -->
+<!-- ============================================ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-circle-nodes"></i> Infraestructura central</span>
+            <h2>¿Qué hace <strong>Vitalbox por tu institución?</strong></h2>
+            <p>Somos la capa central que unifica tus sistemas de salud sin importar su protocolo o formato. A diferencia de las integraciones punto a punto, el bus absorbe los cambios normativos y técnicos sin que tengas que reconstruir nada.</p>
+        </div>
+
+        <div class="bus-three-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="bus-feature-card">
+                <div class="bus-feature-icon">
+                    <i class="fa-solid fa-plug"></i>
+                    <div class="bus-icon-ring"></div>
+                </div>
+                <h3>Conexión con todo</h3>
+                <p>Más de 15 sistemas de salud ya conectados vía REST, SOAP, HL7 v2.x y FHIR R4. Sin importar qué software tengas, el bus habla su idioma.</p>
+            </div>
+            <div class="bus-feature-card">
+                <div class="bus-feature-icon">
+                    <i class="fa-solid fa-arrows-spin"></i>
+                    <div class="bus-icon-ring"></div>
+                </div>
+                <h3>Un solo formato: FHIR R4</h3>
+                <p>Normalizamos datos entre formatos propietarios y el estándar FHIR R4 que exige MinSalud. Códigos CIE-10, CUPS, IUM y LOINC se homologan automáticamente.</p>
+            </div>
+            <div class="bus-feature-card">
+                <div class="bus-feature-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div class="bus-icon-ring"></div>
+                </div>
+                <h3>Trazabilidad y acuse</h3>
+                <p>Cada transacción queda registrada con logs auditables, reintentos automáticos y acuse de recibo del Ministerio. Sabrás siempre qué pasó con tus datos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- MÉTRICAS -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-purple">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Nuestro <strong>alcance</strong> en números</h2>
+        </div>
+        <div class="metrics-row" data-aos="fade-up" data-aos-delay="100">
+            <div class="metric">
+                <div class="metric-value">15+</div>
+                <div class="metric-label">Sistemas de salud integrados</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">130+</div>
+                <div class="metric-label">Servicios y operaciones</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">40+</div>
+                <div class="metric-label">Tablas de auditoría activas</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">24/7</div>
+                <div class="metric-label">Monitoreo continuo</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">4</div>
+                <div class="metric-label">Protocolos de comunicación</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- ARQUITECTURA INTERACTIVA — Hub expandido -->
+<!-- ============================================ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-diagram-project"></i> Arquitectura del bus</span>
+            <h2>Arquitectura del <strong>Bus Vitalbox</strong></h2>
+            <p>Cada sistema se conecta al bus a través de su protocolo nativo. Explora los nodos para entender cómo fluyen tus datos.</p>
+        </div>
+
+        <div class="arch-hub-wrapper" data-aos="fade-up" data-aos-delay="100">
+            <div class="arch-hub-diagram" id="archHub">
+                <!-- SVG lines -->
+                <svg class="arch-hub-svg" viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg">
+                    <defs></defs>
+                    <g id="archLines"></g>
+                </svg>
+
+                <!-- Center hub -->
+                <div class="arch-hub-center" id="hubCenter">
+                    <div class="arch-hub-core">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>Vitalbox<br>Bus FHIR R4</span>
+                        <small>normalización · validación · transmisión</small>
+                    </div>
+                </div>
+
+                <!-- Nodes -->
+                <div class="arch-node node-his" data-node="his">
+                    <div class="arch-node-icon"><i class="fa-solid fa-server"></i></div>
+                    <span>HIS / EHR</span>
+                    <small>REST API · FHIR R4 nativo</small>
+                </div>
+                <div class="arch-node node-legacy" data-node="legacy">
+                    <div class="arch-node-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <span>Legacy HL7</span>
+                    <small>MLLP · HL7 v2.x · :2575</small>
+                </div>
+                <div class="arch-node node-iot" data-node="iot">
+                    <div class="arch-node-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <span>IoT & Monitoreo</span>
+                    <small>FHIR Observation · remoto</small>
+                </div>
+                <div class="arch-node node-ihce" data-node="ihce">
+                    <div class="arch-node-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <span>IHCE MinSalud</span>
+                    <small>Plataforma nacional RDA</small>
+                </div>
+                <div class="arch-node node-mipres" data-node="mipres">
+                    <div class="arch-node-icon"><i class="fa-solid fa-prescription"></i></div>
+                    <span>MIPRES</span>
+                    <small>Prescripción electrónica</small>
+                </div>
+                <div class="arch-node node-pacientes" data-node="pacientes">
+                    <div class="arch-node-icon"><i class="fa-solid fa-users"></i></div>
+                    <span>Pacientes / EPS</span>
+                    <small>Visor RDA VIDA</small>
+                </div>
+
+                <!-- Detail tooltip -->
+                <div class="arch-detail-panel" id="archDetail">
+                    <div class="arch-detail-title" id="archDetailTitle"></div>
+                    <div class="arch-detail-body" id="archDetailBody"></div>
+                    <button class="arch-detail-close" id="archDetailClose"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-top:16px;" data-aos="fade-up" data-aos-delay="200">
+            <span class="badge" style="font-size:0.78rem;">
+                <i class="fa-solid fa-hand-pointer"></i> Haz clic en cada nodo para explorar el detalle técnico
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- RDA & MIPRES — Interoperabilidad con Gobierno -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-purple" id="rda-mipres">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-orange mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-building-columns"></i> Interoperabilidad con el Gobierno</span>
+            <h2>RDA, MIPRES e <strong>IHCE</strong></h2>
+            <p>Te conectamos con los sistemas del Estado colombiano: RDA ante la IHCE, prescripciones MIPRES y consulta nacional de historias clínicas, todo desde un solo bus.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="gob-tabs" data-aos="fade-up" data-aos-delay="50">
+            <button class="gob-tab active" data-gob="rda">
+                <i class="fa-solid fa-file-medical"></i> RDA — Registro de Actividades
+            </button>
+            <button class="gob-tab" data-gob="mipres">
+                <i class="fa-solid fa-prescription-bottle-medical"></i> MIPRES — Prescripción Electrónica
+            </button>
+            <button class="gob-tab" data-gob="ihce">
+                <i class="fa-solid fa-notes-medical"></i> IHCE — Historia Clínica Nacional
+            </button>
+        </div>
+
+        <!-- RDA Panel -->
+        <div class="gob-panel active" id="gob-rda" data-aos="fade-up" data-aos-delay="100">
+            <div class="gob-panel-grid">
+                <div class="gob-flow-container">
+                    <!-- Animated flow SVG -->
+                    <svg class="gob-flow-svg" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowRDA" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="var(--cyan)"/>
+                            </marker>
+                        </defs>
+                        <rect class="gob-flow-box" x="10" y="25" width="100" height="50" rx="8"/>
+                        <text class="gob-flow-label" x="60" y="45" text-anchor="middle">HIS / EHR</text>
+                        <text class="gob-flow-sublabel" x="60" y="62" text-anchor="middle">Datos clínicos</text>
+
+                        <line class="gob-flow-arrow" x1="115" y1="50" x2="175" y2="50" marker-end="url(#arrowRDA)"/>
+
+                        <rect class="gob-flow-box active" x="180" y="20" width="140" height="60" rx="8"/>
+                        <text class="gob-flow-label" x="250" y="42" text-anchor="middle">Vitalbox Bus</text>
+                        <text class="gob-flow-sublabel" x="250" y="62" text-anchor="middle">Validación FHIR R4</text>
+
+                        <line class="gob-flow-arrow" x1="325" y1="50" x2="385" y2="50" marker-end="url(#arrowRDA)"/>
+
+                        <rect class="gob-flow-box gov" x="390" y="25" width="100" height="50" rx="8"/>
+                        <text class="gob-flow-label" x="440" y="45" text-anchor="middle">IHCE MinSalud</text>
+                        <text class="gob-flow-sublabel" x="440" y="62" text-anchor="middle">RDA validado</text>
+                    </svg>
+                    <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:8px;">Flujo de generación y transmisión de RDA hacia la IHCE</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom:12px;">Generación de RDA — <strong style="color:var(--cyan);">4 tipos disponibles</strong></h3>
+                    <p style="margin-bottom:16px;">Generamos los cuatro tipos de RDA que exige la Resolución 1888 directamente desde los datos de tu HIS, con firma digital y validación contra los perfiles FHIR colombianos.</p>
+                    <div class="rda-type-grid">
+                        <div class="rda-type-card"><i class="fa-solid fa-stethoscope"></i> Consulta externa</div>
+                        <div class="rda-type-card"><i class="fa-solid fa-truck-medical"></i> Urgencias</div>
+                        <div class="rda-type-card"><i class="fa-solid fa-bed-pulse"></i> Hospitalización</div>
+                        <div class="rda-type-card"><i class="fa-solid fa-user"></i> Paciente</div>
+                    </div>
+
+                    <div class="rda-check-grid" style="margin-top:16px;">
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i>
+                            <div><strong>Validación doble:</strong> verificamos estructura FHIR R4 y terminologías (CIE-10, CUPS, IUM, LOINC) antes de transmitir</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i>
+                            <div><strong>Firmado digitalmente:</strong> cada RDA sale con firma digital que garantiza su autenticidad</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i>
+                            <div><strong>Confirmación del Ministerio:</strong> recibimos y registramos el acuse de recibo de cada RDA transmitido</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i>
+                            <div><strong>Perfiles Colombia IG v0.8.1:</strong> implementación fiel a la guía FHIR del Ministerio de Salud</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIPRES Panel -->
+        <div class="gob-panel" id="gob-mipres" data-aos="fade-up" data-aos-delay="100">
+            <div class="gob-panel-grid">
+                <div class="gob-flow-container">
+                    <svg class="gob-flow-svg" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowMIPRES" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="var(--purple)"/>
+                            </marker>
+                        </defs>
+                        <rect class="gob-flow-box mipres-box" x="10" y="25" width="100" height="50" rx="8"/>
+                        <text class="gob-flow-label" x="60" y="45" text-anchor="middle">Médico prescribe</text>
+                        <text class="gob-flow-sublabel" x="60" y="62" text-anchor="middle">Fórmula médica</text>
+
+                        <line class="gob-flow-arrow mipres-arrow" x1="115" y1="50" x2="175" y2="50" marker-end="url(#arrowMIPRES)"/>
+
+                        <rect class="gob-flow-box active mipres-box" x="180" y="20" width="140" height="60" rx="8"/>
+                        <text class="gob-flow-label" x="250" y="42" text-anchor="middle">Vitalbox MIPRES</text>
+                        <text class="gob-flow-sublabel" x="250" y="62" text-anchor="middle">Validación y transmisión</text>
+
+                        <line class="gob-flow-arrow mipres-arrow" x1="325" y1="50" x2="385" y2="50" marker-end="url(#arrowMIPRES)"/>
+
+                        <rect class="gob-flow-box gov mipres-box" x="390" y="25" width="100" height="50" rx="8"/>
+                        <text class="gob-flow-label" x="440" y="45" text-anchor="middle">Farmacia</text>
+                        <text class="gob-flow-sublabel" x="440" y="62" text-anchor="middle">Dispensación</text>
+                    </svg>
+                    <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:8px;">Flujo de prescripción electrónica MIPRES hasta la dispensación</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom:12px;">Prescripción Electrónica — <strong style="color:var(--purple);">MIPRES</strong></h3>
+                    <p style="margin-bottom:16px;">Cumplimos con el estándar MIPRES del Ministerio de Salud para la prescripción y dispensación de medicamentos. Conectamos al médico, la farmacia y el sistema nacional en un único flujo.</p>
+                    <div class="rda-check-grid">
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--purple);"></i>
+                            <div><strong>Fórmulas con IUM:</strong> cada medicamento se codifica con el Identificador Único de Medicamentos exigido por MIPRES</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--purple);"></i>
+                            <div><strong>Envío automático:</strong> las prescripciones viajan al sistema MIPRES sin intervención manual</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--purple);"></i>
+                            <div><strong>Control de dispensación:</strong> alertas de adherencia, trazabilidad de entregas y cierre del ciclo de cada fórmula</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--purple);"></i>
+                            <div><strong>Farmacias conectadas:</strong> integración directa con sistemas como Sanitas, Gomedisys y los principales del país</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IHCE Panel -->
+        <div class="gob-panel" id="gob-ihce" data-aos="fade-up" data-aos-delay="100">
+            <div class="gob-panel-grid">
+                <div class="gob-flow-container">
+                    <svg class="gob-flow-svg" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowIHCE" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="var(--blue)"/>
+                            </marker>
+                        </defs>
+                        <rect class="gob-flow-box ihce-box" x="10" y="25" width="100" height="50" rx="8"/>
+                        <text class="gob-flow-label" x="60" y="45" text-anchor="middle">Prestador</text>
+                        <text class="gob-flow-sublabel" x="60" y="62" text-anchor="middle">Historia clínica</text>
+
+                        <line class="gob-flow-arrow ihce-arrow" x1="115" y1="50" x2="175" y2="50" marker-end="url(#arrowIHCE)"/>
+
+                        <rect class="gob-flow-box active ihce-box" x="180" y="20" width="140" height="60" rx="8"/>
+                        <text class="gob-flow-label" x="250" y="42" text-anchor="middle">Vitalbox Bus FHIR</text>
+                        <text class="gob-flow-sublabel" x="250" y="62" text-anchor="middle">Normalización y envío</text>
+
+                        <line class="gob-flow-arrow ihce-arrow" x1="325" y1="50" x2="385" y2="50" marker-end="url(#arrowIHCE)"/>
+
+                        <rect class="gob-flow-box gov ihce-box" x="390" y="25" width="100" height="50" rx="8"/>
+                        <text class="gob-flow-label" x="440" y="45" text-anchor="middle">IHCE Nacional</text>
+                        <text class="gob-flow-sublabel" x="440" y="62" text-anchor="middle">Consulta VIDA</text>
+                    </svg>
+                    <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:8px;">Conexión con la Historia Clínica Electrónica Interoperable Nacional</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom:12px;">IHCE — <strong style="color:var(--blue);">Historia Clínica Nacional Interoperable</strong></h3>
+                    <p style="margin-bottom:16px;">Cumplimos la Ley 2015 de 2020 conectando tu historia clínica con la IHCE. Tus pacientes y médicos autorizados pueden consultar el historial clínico desde cualquier institución del país.</p>
+                    <div class="rda-check-grid">
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--blue);"></i>
+                            <div><strong>Visor nacional:</strong> el historial RDA del paciente se consulta desde tu propia historia clínica a través de un visor embebido y seguro</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--blue);"></i>
+                            <div><strong>Datos que fluyen:</strong> la información clínica del paciente viaja entre prestadores autorizados sin perder trazabilidad</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--blue);"></i>
+                            <div><strong>Acceso controlado:</strong> autenticación JWT, OAuth2 y permisos granulares sobre los datos del paciente</div>
+                        </div>
+                        <div class="rda-check-item">
+                            <i class="fa-solid fa-circle-check" style="color:var(--blue);"></i>
+                            <div><strong>Ley 2015 de 2020:</strong> garantizamos el derecho a la historia clínica interoperable que exige la ley colombiana</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CAPACIDADES -->
+<!-- ============================================ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-puzzle-piece"></i> Lo que puedes integrar</span>
+            <h2>Capacidades de <strong>integración</strong></h2>
+            <p>Nuestro bus de interoperabilidad cubre los principales flujos de datos del ecosistema de salud colombiano.</p>
+        </div>
+
+        <div class="interop-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-calendar-check"></i></div>
+                <h3>Agendamiento de citas</h3>
+                <p>Creación, consulta y cancelación de citas médicas con sincronización bidireccional. Recuperación de agendas por médico y paciente.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-flask"></i></div>
+                <h3>Resultados de laboratorio</h3>
+                <p>Recepción de resultados granulares, PDFs y XML. Integración con laboratorios para carga automática al perfil del paciente.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-file-shield"></i></div>
+                <h3>Autorizaciones médicas</h3>
+                <p>Consulta de autorizaciones activas, solicitud de nuevas autorizaciones y consumo de servicios a través del operador CROME (4OL).</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-pills"></i></div>
+                <h3>Dispensación de medicamentos</h3>
+                <p>Procesamiento de órdenes de dispensación farmacéutica, control de entregas y cumplimiento del estándar MIPRES.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-stethoscope"></i></div>
+                <h3>Apoyo diagnóstico</h3>
+                <p>Integración con sistemas de radiología, imagenología y otros servicios de apoyo diagnóstico para resultados en tiempo real.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-file-invoice"></i></div>
+                <h3>Órdenes médicas</h3>
+                <p>Creación y anulación de órdenes de servicios de salud con trazabilidad completa del ciclo de vida de cada orden.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-database"></i></div>
+                <h3>Réplica de datos maestros</h3>
+                <p>Sincronización de datos maestros: pacientes, aseguradores, contratos, sedes, canales de atención y más de 15 entidades.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-comment-medical"></i></div>
+                <h3>Mensajería en salud</h3>
+                <p>Comunicación personalizada con pacientes para oncología, diabetes, nefroprotección, riesgo cardiovascular y más.</p>
+            </div>
+            <div class="card">
+                <div style="font-size:1.5rem;margin-bottom:12px;color:var(--cyan);"><i class="fa-solid fa-chart-bar"></i></div>
+                <h3>Reportes RIPS</h3>
+                <p>Generación y envío de Registros Individuales de Prestación de Servicios al sistema de salud para facturación y auditoría.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- DEMO INTERACTIVA — HL7 + FHIR R4 -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-purple" id="hl7Demo">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-code"></i> Transformación de datos en vivo</span>
+            <h2>Validación de datos clínicos <strong>en vivo</strong></h2>
+            <p>Observa cómo nuestro motor transforma mensajes HL7, los valida contra perfiles FHIR colombianos y los prepara para entrega segura en tiempo real.</p>
+        </div>
+
+        <div class="hl7-demo" data-aos="fade-up" data-aos-delay="100">
+            <!-- Panel izquierdo: código -->
+            <div>
+                <div class="hl7-panel">
+                    <div class="hl7-titlebar">
+                        <span class="hl7-dot red"></span>
+                        <span class="hl7-dot yellow"></span>
+                        <span class="hl7-dot green"></span>
+                        <div class="hl7-tabs">
+                            <button class="hl7-tab active" data-type="adt">ADT — Admisión</button>
+                            <button class="hl7-tab" data-type="orm">ORM — Orden</button>
+                            <button class="hl7-tab" data-type="oru">ORU — Resultado</button>
+                            <button class="hl7-tab fhir-tab-badge" data-type="fhir">FHIR R4 <span class="fhir-badge">NUEVO</span></button>
+                        </div>
+                    </div>
+                    <div class="hl7-code-block">
+                        <pre><code></code></pre>
+                    </div>
+                    <button class="hl7-transform-btn">
+                        <span class="pulse-dot"></span>
+                        <span class="transform-btn-text">Transformar a lenguaje natural</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel derecho: resultado -->
+            <div>
+                <div class="hl7-panel">
+                    <div class="hl7-titlebar">
+                        <span class="hl7-dot green" style="background:#27c93f;"></span>
+                        <span style="font-size:0.78rem;color:var(--text-muted);margin-left:4px;">Datos interpretados — Vitalbox Bus</span>
+                    </div>
+                    <div class="hl7-result-panel">
+                        <div class="hl7-result-empty">Presiona <strong style="color:var(--cyan);">Transformar →</strong> para ver el mensaje en lenguaje natural.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- COMPARATIVA — Vitalbox vs Integración tradicional -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-blue">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-blue mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-scale-balanced"></i> El diferencial</span>
+            <h2>Vitalbox Bus vs. <strong>integración tradicional</strong></h2>
+            <p>No todas las soluciones de interoperabilidad son iguales. Mira lo que marca la diferencia.</p>
+        </div>
+
+        <div class="compare-wrapper" data-aos="fade-up" data-aos-delay="100">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>Capacidad</th>
+                        <th class="compare-col-competitor">Integración tradicional</th>
+                        <th class="compare-col-vitalbox">Vitalbox Bus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Generación y validación de RDA (Res. 1888)</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--orange);"></i> Parcial o manual</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> Automático con validación dual</td>
+                    </tr>
+                    <tr>
+                        <td>Soporte MIPRES nativo</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> No incluido</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> 100% integrado</td>
+                    </tr>
+                    <tr>
+                        <td>Sistemas legacy HL7 v2.x (MLLP)</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> Requiere desarrollo aparte</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> Pipeline nativo puerto :2575</td>
+                    </tr>
+                    <tr>
+                        <td>FHIR R4 nativo</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> Parcial o en desarrollo</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> 100% nativo</td>
+                    </tr>
+                    <tr>
+                        <td>Perfiles FHIR colombianos IG v0.8.1</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> No implementado</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> Cumplimiento estricto</td>
+                    </tr>
+                    <tr>
+                        <td>Monitoreo remoto IoT integrado</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> No disponible</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> Mismo flujo FHIR</td>
+                    </tr>
+                    <tr>
+                        <td>Monitoreo 24/7 con auditoría</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--orange);"></i> Limitado</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> 40+ tablas de auditoría activas</td>
+                    </tr>
+                    <tr>
+                        <td>Adaptación ante cambios normativos</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> Reconstruir integración</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> El bus absorbe el cambio</td>
+                    </tr>
+                    <tr>
+                        <td>Sin bloqueo tecnológico</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> Dependencia del proveedor</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> Estándares abiertos FHIR</td>
+                    </tr>
+                    <tr>
+                        <td>Conexión a IHCE nacional</td>
+                        <td><i class="fa-solid fa-xmark compare-xmark"></i> No disponible</td>
+                        <td><i class="fa-solid fa-circle-check" style="color:var(--cyan);"></i> Transmisión directa a MinSalud</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- SISTEMAS CONECTADOS -->
+<!-- ============================================ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Sistemas <strong>conectados</strong></h2>
+            <p>Nuestro bus de interoperabilidad integra más de 15 plataformas de salud, laboratorios, EPS e IPS en Colombia.</p>
+        </div>
+
+        <div class="clients-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Gomedisys</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Agendamiento y resultados</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Tharsis</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Órdenes médicas</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Sanitas</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Dispensación y diagnóstico</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Impel</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Réplica de datos maestros</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">DigitalWare</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Contabilidad y CxC</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Onteal</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Atención primaria APME</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Netux</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Información de pacientes</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Neps</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Afiliaciones</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">VERC</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Enfermedad renal crónica</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Inconcert</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Mensajería multicanal</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Megactivo</div>
+                <p style="font-size:0.78rem;margin-top:4px;">RIPS y convenios</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">CuatroOl (4OL)</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Autorizaciones CROME</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Asmet</div>
+                <p style="font-size:0.78rem;margin-top:4px;">CAC VIH</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Dispapeles</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Envío de RIPS</p>
+            </div>
+            <div class="card" style="padding:20px;text-align:center;">
+                <div style="font-weight:600;font-size:0.95rem;">Monitor</div>
+                <p style="font-size:0.78rem;margin-top:4px;">Monitoreo de procesos</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- MOTOR DE INTEGRACIONES VITALBOX -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-purple">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-blue mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-server"></i> Motor de Integraciones</span>
+            <h2>El relevo moderno de <strong>Mirth Connect</strong></h2>
+            <p>Nuestro motor de integraciones está construido sobre TypeScript, Node.js, JavaScript y WebSocket. Es multiplataforma (web, mobile, desktop), incluye inteligencia artificial para generar código de transformación, trazabilidad en tiempo real vía WebSocket y un sandbox seguro de JavaScript.</p>
+        </div>
+
+        <!-- Feature cards -->
+        <div class="interop-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="card" style="text-align:center;">
+                <div style="font-size:1.8rem;margin-bottom:10px;color:var(--cyan);"><i class="fa-solid fa-display"></i></div>
+                <h3>Multiplataforma</h3>
+                <p style="font-size:0.86rem;">Funciona en web, dispositivos móviles y desktop. Toda la gestión de canales desde cualquier lugar.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:1.8rem;margin-bottom:10px;color:var(--cyan);"><i class="fa-solid fa-robot"></i></div>
+                <h3>Inteligencia Artificial</h3>
+                <p style="font-size:0.86rem;">GPT-4o mini integrado para generar, mejorar y depurar scripts de transformación y plantillas de salida.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:1.8rem;margin-bottom:10px;color:var(--cyan);"><i class="fa-solid fa-code"></i></div>
+                <h3>Sandbox JavaScript</h3>
+                <p style="font-size:0.86rem;">Ejecuta código JS en isolated-vm con timeout y memory limit. Transforma, filtra y enriquece mensajes de forma segura.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:1.8rem;margin-bottom:10px;color:var(--cyan);"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                <h3>Conversión de formatos</h3>
+                <p style="font-size:0.86rem;">12 rutas de conversión automática: HL7 v2 ↔ FHIR R4 ↔ JSON ↔ XML ↔ RAW, sin escribir una línea.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:1.8rem;margin-bottom:10px;color:var(--cyan);"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Circuit Breaker</h3>
+                <p style="font-size:0.86rem;">Protección automática contra destinos caídos. Reintentos con backoff exponencial y monitoreo en tiempo real.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="font-size:1.8rem;margin-bottom:10px;color:var(--cyan);"><i class="fa-solid fa-file-export"></i></div>
+                <h3>Export/Import XML</h3>
+                <p style="font-size:0.86rem;">Compatible con Mirth Connect 4.3.0. Migra tus canales existentes a Vitalbox en segundos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- ARQUITECTURA DEL MOTOR -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-blue">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Arquitectura del <strong>motor</strong></h2>
+            <p>Tres capas que trabajan juntas: el frontend web y móvil, el API proxy del PHR-EHR y el core de interoperabilidad con Node.js y TypeScript.</p>
+        </div>
+
+        <div class="arch-hub-wrapper" data-aos="fade-up" data-aos-delay="100">
+            <div class="arch-hub-diagram">
+                <svg class="arch-hub-svg" viewBox="0 0 750 540">
+                    <!-- Lines from center to nodes -->
+                    <line x1="375" y1="270" x2="375" y2="110" class="arch-line hub-line-1" />
+                    <line x1="375" y1="270" x2="140" y2="180" class="arch-line hub-line-2" />
+                    <line x1="375" y1="270" x2="610" y2="180" class="arch-line hub-line-3" />
+                    <line x1="375" y1="270" x2="140" y2="380" class="arch-line hub-line-1" />
+                    <line x1="375" y1="270" x2="610" y2="380" class="arch-line hub-line-2" />
+                </svg>
+
+                <!-- Center: Motor -->
+                <div class="arch-hub-center">
+                    <div class="arch-hub-core">
+                        <i class="fa-solid fa-server"></i>
+                        <span>Motor de<br>Integraciones</span>
+                        <small>Node.js + TypeScript</small>
+                    </div>
+                </div>
+
+                <!-- Nodes around the center -->
+                <div class="arch-node node-his" onclick="">
+                    <div class="arch-node-icon"><i class="fa-solid fa-hospital"></i></div>
+                    <span>HIS / Sistemas Clínicos</span>
+                    <small>Gomedisys, Tharsis y más</small>
+                </div>
+                <div class="arch-node node-legacy" onclick="">
+                    <div class="arch-node-icon"><i class="fa-solid fa-gears"></i></div>
+                    <span>Colas de Mensajes</span>
+                    <small>Procesamiento asíncrono</small>
+                </div>
+                <div class="arch-node node-iot" onclick="">
+                    <div class="arch-node-icon"><i class="fa-solid fa-code"></i></div>
+                    <span>Scripts & Transformers</span>
+                    <small>Sandbox JS + IA</small>
+                </div>
+                <div class="arch-node node-ihce" onclick="">
+                    <div class="arch-node-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <span>Destinos</span>
+                    <small>HTTP, TCP, DB, SOAP, FHIR</small>
+                </div>
+                <div class="arch-node node-mipres" onclick="">
+                    <div class="arch-node-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <span>WebSocket Streaming</span>
+                    <small>Trazabilidad en vivo</small>
+                </div>
+                <div class="arch-node node-pacientes" onclick="">
+                    <div class="arch-node-icon"><i class="fa-solid fa-globe"></i></div>
+                    <span>Frontend web y móvil</span>
+                    <small>Web, móvil, desktop</small>
+                </div>
+
+                <!-- Detail tooltip -->
+                <div class="arch-detail-panel">
+                    <button class="arch-detail-close"><i class="fa-solid fa-xmark"></i></button>
+                    <div class="arch-detail-title">Selecciona un componente</div>
+                    <div class="arch-detail-body">Haz clic en cualquier nodo del diagrama para ver más información.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PIPELINE DEMO -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-purple" id="pipelineDemo">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-play"></i> Demo en vivo</span>
+            <h2>Así procesa un mensaje <strong>nuestro motor</strong></h2>
+            <p>Selecciona los formatos de entrada y salida, explora la configuración del canal y mira cómo viajan los datos en tiempo real.</p>
+        </div>
+
+        <div class="hl7-demo" data-aos="fade-up" data-aos-delay="100">
+            <!-- Left: Channel Config -->
+            <div>
+                <div class="hl7-panel">
+                    <div class="hl7-titlebar">
+                        <span class="hl7-dot red"></span>
+                        <span class="hl7-dot yellow"></span>
+                        <span class="hl7-dot green"></span>
+                        <span style="font-size:0.78rem;color:var(--text-muted);margin-left:4px;">Configuración del Canal — Lab Results → EHR</span>
+                    </div>
+                    <!-- Format selectors -->
+                    <div style="display:flex;gap:12px;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="flex:1;">
+                            <label style="font-size:0.68rem;color:var(--text-muted);display:block;margin-bottom:4px;">Formato entrada</label>
+                            <select id="inFormat" style="width:100%;padding:6px 10px;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:0.78rem;font-family:'Ubuntu',sans-serif;">
+                                <option value="HL7_V2">HL7 v2</option>
+                                <option value="JSON" selected>JSON</option>
+                                <option value="FHIR_R4">FHIR R4</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;">
+                            <label style="font-size:0.68rem;color:var(--text-muted);display:block;margin-bottom:4px;">Formato salida</label>
+                            <select id="outFormat" style="width:100%;padding:6px 10px;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:0.78rem;font-family:'Ubuntu',sans-serif;">
+                                <option value="JSON" selected>JSON</option>
+                                <option value="FHIR_R4">FHIR R4</option>
+                                <option value="HL7_V2">HL7 v2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="hl7-code-block" style="padding:14px 16px;">
+                        <div id="demoChannelInfo" style="font-family:'SF Mono','Fira Code','Consolas',monospace;font-size:0.73rem;line-height:1.6;color:#c9d1d9;">
+                            <span style="color:var(--cyan);">▶ Canal:</span> Lab Results → EHR<br>
+                            <span style="color:var(--cyan);">▶ Source:</span> HTTP Webhook /lab-results<br>
+                            <span style="color:var(--cyan);">▶ Scripts:</span> 3 activos (validar, extraer, enriquecer)<br>
+                            <span style="color:var(--cyan);">▶ Destinos:</span> 2 configurados<br>
+                            <span style="color:#7ee787;">● Estado: Activo — 1,247 mensajes hoy</span>
+                        </div>
+                    </div>
+                    <!-- Source info -->
+                    <div style="padding:0 16px 10px;border-top:1px solid rgba(255,255,255,0.06);">
+                        <div style="font-size:0.7rem;color:var(--blue);text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 4px;">Source — HTTP Webhook</div>
+                        <div style="font-size:0.72rem;color:var(--text-muted);font-family:'SF Mono','Fira Code','Consolas',monospace;">
+                            POST /webhook/lab-results<br>
+                            Auth: Bearer Token<br>
+                            Queue: ON (async 202 Accepted)<br>
+                            IPs: 172.16.10.0/24
+                        </div>
+                    </div>
+                    <!-- Pipeline bar -->
+                    <div style="display:flex;align-items:center;justify-content:center;gap:2px;padding:8px 12px;border-top:1px solid rgba(255,255,255,0.06);margin:0 8px;">
+                        <div class="pipe-step" id="pipeStep0" style="display:flex;flex-direction:column;align-items:center;width:50px;">
+                            <div class="pipe-dot" style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#555;transition:all 0.5s;"><i class="fa-solid fa-download"></i></div>
+                            <span style="font-size:0.55rem;color:#555;margin-top:3px;transition:color 0.5s;">RECIBIR</span>
+                        </div>
+                        <span style="color:#333;font-size:0.5rem;transition:color 0.5s;">──</span>
+                        <div class="pipe-step" id="pipeStep1" style="display:flex;flex-direction:column;align-items:center;width:50px;">
+                            <div class="pipe-dot" style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#555;transition:all 0.5s;"><i class="fa-solid fa-check-double"></i></div>
+                            <span style="font-size:0.55rem;color:#555;margin-top:3px;transition:color 0.5s;">VALIDAR</span>
+                        </div>
+                        <span style="color:#333;font-size:0.5rem;transition:color 0.5s;">──</span>
+                        <div class="pipe-step" id="pipeStep2" style="display:flex;flex-direction:column;align-items:center;width:50px;">
+                            <div class="pipe-dot" style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#555;transition:all 0.5s;"><i class="fa-solid fa-code"></i></div>
+                            <span style="font-size:0.55rem;color:#555;margin-top:3px;transition:color 0.5s;">SCRIPTS</span>
+                        </div>
+                        <span style="color:#333;font-size:0.5rem;transition:color 0.5s;">──</span>
+                        <div class="pipe-step" id="pipeStep3" style="display:flex;flex-direction:column;align-items:center;width:50px;">
+                            <div class="pipe-dot" style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#555;transition:all 0.5s;"><i class="fa-solid fa-shuffle"></i></div>
+                            <span style="font-size:0.55rem;color:#555;margin-top:3px;transition:color 0.5s;">CONVERTIR</span>
+                        </div>
+                        <span style="color:#333;font-size:0.5rem;transition:color 0.5s;">──</span>
+                        <div class="pipe-step" id="pipeStep4" style="display:flex;flex-direction:column;align-items:center;width:50px;">
+                            <div class="pipe-dot" style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#555;transition:all 0.5s;"><i class="fa-solid fa-paper-plane"></i></div>
+                            <span style="font-size:0.55rem;color:#555;margin-top:3px;transition:color 0.5s;">DESPACHAR</span>
+                        </div>
+                    </div>
+                    <div class="pipeline-btn-row" style="border-top:1px solid rgba(255,255,255,0.06);padding:10px 16px;margin:0;">
+                        <button class="process-btn2" id="processBtn2" style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:8px;font-size:0.82rem;font-weight:500;cursor:pointer;border:none;background:rgba(45,237,252,0.15);color:var(--cyan);font-family:'Ubuntu',sans-serif;transition:all 0.3s;width:100%;justify-content:center;"><span class="pulse-dot"></span> Procesar mensaje <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Message Trace -->
+            <div>
+                <div class="hl7-panel">
+                    <div class="hl7-titlebar">
+                        <span class="hl7-dot green" style="background:#27c93f;"></span>
+                        <span style="font-size:0.78rem;color:var(--text-muted);margin-left:4px;">Trazabilidad y Resultado</span>
+                    </div>
+                    <div class="hl7-result-panel" id="demoResultPanel">
+                        <div id="demoEmpty" style="display:flex;align-items:center;justify-content:center;flex:1;color:var(--text-muted);font-size:0.88rem;text-align:center;font-style:italic;">
+                            Presiona <strong style="color:var(--cyan);">Procesar mensaje →</strong> para ver la trazabilidad en vivo.
+                        </div>
+                        <div id="demoTrace" style="display:none;flex-direction:column;gap:10px;">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CUMPLIMIENTO NORMATIVO (simplificado) -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-blue">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-blue mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-scale-balanced"></i> Marco legal</span>
+            <h2>Cumplimiento <strong>normativo</strong> total</h2>
+            <p>Cumplimos cada normativa del sector salud en Colombia. Nuestra arquitectura incorpora los requisitos legales desde el diseño, sin retrabajos ni sorpresas regulatorias.</p>
+        </div>
+
+        <div class="regulations-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="card">
+                <span class="badge badge-cyan mb-16" style="margin-bottom:12px;"><i class="fa-solid fa-scale-balanced"></i> Ley 2015 de 2020</span>
+                <h3>Historia Clínica Electrónica Interoperable</h3>
+                <p>Garantizamos el derecho de los pacientes a acceder a su historia clínica de forma interoperable entre prestadores.</p>
+            </div>
+            <div class="card">
+                <span class="badge badge-blue mb-16" style="margin-bottom:12px;"><i class="fa-solid fa-scale-balanced"></i> Resolución 1888 de 2025</span>
+                <h3>RDA obligatorio para prestadores</h3>
+                <p>Generación y transmisión de RDA hacia la IHCE con validación dual y perfiles FHIR colombianos IG v0.8.1.</p>
+            </div>
+            <div class="card">
+                <span class="badge mb-16" style="margin-bottom:12px;"><i class="fa-solid fa-scale-balanced"></i> Resolución 1995 de 1999</span>
+                <h3>Estándares de Historia Clínica</h3>
+                <p>Cumplimos con los lineamientos técnicos para el manejo, archivo y conservación de la historia clínica.</p>
+            </div>
+            <div class="card">
+                <span class="badge badge-blue mb-16" style="margin-bottom:12px;"><i class="fa-solid fa-scale-balanced"></i> Ley 1581 de 2012</span>
+                <h3>Habeas Data — Protección de Datos</h3>
+                <p>Datos clínicos protegidos con mecanismos de consentimiento, finalidad, seguridad y confidencialidad.</p>
+            </div>
+            <div class="card">
+                <span class="badge badge-cyan mb-16" style="margin-bottom:12px;"><i class="fa-solid fa-scale-balanced"></i> Estándares Internacionales</span>
+                <h3>HL7 v2.x / FHIR R4</h3>
+                <p>Soportamos los estándares internacionales para el intercambio de información clínica a nivel global.</p>
+            </div>
+            <div class="card">
+                <span class="badge badge-orange mb-16" style="margin-bottom:12px;"><i class="fa-solid fa-scale-balanced"></i> Delegatura SIC</span>
+                <h3>Registro de Actividades de Tratamiento</h3>
+                <p>Mantenemos el RDA actualizado ante la Delegatura de Protección de Datos de la SIC.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PROCESO DE IMPLEMENTACIÓN — Timeline -->
+<!-- ============================================ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge badge-cyan mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-road"></i> Cómo empezar</span>
+            <h2>Implementación en <strong>4 pasos</strong></h2>
+            <p>Te acompañamos desde el diagnóstico hasta la puesta en producción. Sin interrumpir tu operación.</p>
+        </div>
+
+        <div class="timeline" data-aos="fade-up" data-aos-delay="100">
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+                <div class="timeline-content card">
+                    <div class="timeline-phase">Fase 1</div>
+                    <h3>Diagnóstico</h3>
+                    <p>Evaluamos tu HIS actual, mapeamos tus fuentes de datos e identificamos brechas frente a la Resolución 1888 y los requisitos MIPRES. Sin costo.</p>
+                    <div class="timeline-tags">
+                        <span>1-2 semanas</span>
+                        <span>Sin costo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-plug-circle-bolt"></i>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+                <div class="timeline-content card">
+                    <div class="timeline-phase">Fase 2</div>
+                    <h3>Conexión</h3>
+                    <p>Conectamos el bus a tus sistemas vía REST o MLLP (HL7 v2.x). Configuramos el mapeo terminológico (CIE-10, CUPS, IUM, LOINC) y los perfiles FHIR colombianos.</p>
+                    <div class="timeline-tags">
+                        <span>2-4 semanas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+                <div class="timeline-content card">
+                    <div class="timeline-phase">Fase 3</div>
+                    <h3>Validación con MinSalud</h3>
+                    <p>Ejecutamos ciclos de prueba en el sandbox de la IHCE hasta certificar la generación y transmisión correcta de tus RDA y prescripciones MIPRES.</p>
+                    <div class="timeline-tags">
+                        <span>2-3 semanas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <div class="timeline-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                </div>
+                <div class="timeline-content card">
+                    <div class="timeline-phase">Fase 4</div>
+                    <h3>Producción y evolución</h3>
+                    <p>Salimos a producción con soporte 24/7 y ANS definidos. Adaptamos el bus ante cada cambio técnico-normativo futuro. Tu institución siempre cumple.</p>
+                    <div class="timeline-tags">
+                        <span>Soporte continuo</span>
+                        <span>Actualizaciones normativas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PROTOCOLOS -->
+<!-- ============================================ -->
+<section class="section-sm gradient-bg-purple">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2><strong>Protocolos</strong> que utilizamos</h2>
+            <p>Nuestro bus de interoperabilidad se comunica a través de múltiples protocolos estándar de la industria.</p>
+        </div>
+        <div class="protocol-bar" data-aos="fade-up" data-aos-delay="100">
+            <div class="protocol-item">
+                <span class="dot rest"></span> REST API
+            </div>
+            <div class="protocol-item">
+                <span class="dot soap"></span> SOAP Web Services
+            </div>
+            <div class="protocol-item">
+                <span class="dot hl7"></span> HL7 v2.x · MLLP
+            </div>
+            <div class="protocol-item">
+                <span class="dot fhir"></span> FHIR R4
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CTA FINAL -->
+<!-- ============================================ -->
+<section class="section text-center gradient-bg-blue">
+    <div class="container">
+        <div data-aos="fade-up">
+            <span class="badge badge-orange mb-16" style="margin-bottom:16px;display:inline-flex;"><i class="fa-solid fa-clock"></i> El momento de actuar es ahora</span>
+            <h2 style="font-size:1.8rem;font-weight:400;margin-bottom:12px;">¿Listo para cumplir con RDA, MIPRES e <strong style="font-weight:700;">IHCE</strong>?</h2>
+            <p style="max-width:560px;margin:0 auto 28px;">Agenda una demo sin compromiso y descubre cómo Vitalbox conecta tu institución con el ecosistema de salud colombiano en tiempo récord.</p>
+            <a href="#contact" class="btn btn-solid" style="font-size:1rem;padding:14px 36px;">
+                <i class="fa-regular fa-paper-plane" style="margin-right:8px;"></i> Solicitar demostración
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FOOTER -->
+<!-- ============================================ -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-info" data-aos="fade-right">
+                <h3><i class="fa-regular fa-envelope" style="color:var(--cyan);margin-right:8px;"></i> Contacto</h3>
+                <p><a href="mailto:info@vitalbox.co" style="color:var(--text-muted);">info@vitalbox.co</a></p>
+                <p><i class="fa-solid fa-phone-flip" style="color:var(--text-muted);margin-right:6px;"></i> (+57) (604) 516 77 70 Ext 1071</p>
+                <p><i class="fa-solid fa-mobile-screen-button" style="color:var(--text-muted);margin-right:6px;"></i> (+57) 314 615 26 81 / (+57) 301 702 71 00</p>
+                <p style="margin-top:16px;"><strong>Complejo Ruta N – Calle 67 Nº 52 – 20</strong><br>Torre A, Piso 4, Oficina 4014<br>Medellín – Colombia</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/company/vitalbox-s-a-s" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/vitalboxcolombia" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/vitalbox_health/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/channel/UCxHYQo-45vtQQNozd7Hz8mQ" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-form" data-aos="fade-left">
+                <h3>¿Quieres contactarnos?</h3>
+                <h4>Ingresa la información a continuación:</h4>
+                <form action="https://servermvbx.myvitalbox.com/api/NotificacionesUsuario/enviarCorreoContacto" method="post" onsubmit="onSubmit(event)">
+                    <div class="form-row">
+                        <input id="name" type="text" placeholder="Nombre" required>
+                        <input id="email" type="email" placeholder="Email" required>
+                    </div>
+                    <input id="message" type="text" placeholder="Mensaje" required style="width:100%;margin-bottom:12px;">
+                    <div class="form-actions">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="checkbox" required>
+                            Estoy de acuerdo con las <a href="https://app.myvitalbox.com/habeas">Políticas de Privacidad</a>
+                        </label>
+                        <input type="submit" value="Enviar" class="submit-btn" disabled>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================ -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+<script src="../assets/js/particles.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/gsap.anim.js"></script>
+<script>
+    (function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn.bitrix24.es/b7959689/crm/site_button/loader_3_uu6d5r.js');
+</script>
+</body>
+</html>

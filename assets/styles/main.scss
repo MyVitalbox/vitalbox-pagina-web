@@ -1,0 +1,21 @@
+@talwind components;
+@talwind utilities;
+
+$darkPurple: #000;
+
+body{
+  background-color: $darkPurple;
+}
+
+.brad{
+  .text{
+    fill: white;
+  }
+  .symbol{
+    fill: white;
+  }
+}
+
+.test {
+  @apply text-3xl text-space font-bold;
+}
