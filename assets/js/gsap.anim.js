@@ -49198,11 +49198,12 @@ if (document.querySelector('.disclaimer')) {
   });
 }
 
-var scroll = new _locomotiveScroll.default({
-  el: document.querySelector('[data-scroll-container]'),
+var scrollEl = document.querySelector('[data-scroll-container]');
+var scroll = scrollEl ? new _locomotiveScroll.default({
+  el: scrollEl,
   smooth: true,
   repeat: true
-});
+}) : null;
 window.addEventListener("load", function (event) {
   _loader.default.init(); //scroll.update();
 
