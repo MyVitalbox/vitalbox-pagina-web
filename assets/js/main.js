@@ -26,18 +26,30 @@
   // ========================================
   // THEME TOGGLE
   // ========================================
+  function updateNavLogo(theme) {
+    var logo = document.getElementById('navLogo');
+    if (!logo) return;
+    logo.src = theme === 'dark' ? logo.getAttribute('data-logo-dark') : logo.getAttribute('data-logo-light');
+    var hubLogo = document.getElementById('hubLogo');
+    if (hubLogo) {
+      hubLogo.src = theme === 'dark' ? hubLogo.getAttribute('data-logo-dark') : hubLogo.getAttribute('data-logo-light');
+    }
+  }
+
   function initTheme() {
     var toggle = document.getElementById('themeToggle');
     if (!toggle) return;
 
     var saved = localStorage.getItem('vb-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', saved);
+    updateNavLogo(saved);
 
     toggle.addEventListener('click', function () {
       var current = document.documentElement.getAttribute('data-theme');
       var next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('vb-theme', next);
+      updateNavLogo(next);
     });
   }
   initTheme();
@@ -273,7 +285,7 @@
     var data = {
       'HIS': { title: 'Sistemas Clínicos (HIS/EHR)', body: 'Conectores pre-construidos para Gomedisys, Tharsis, Sanitas y más de 15 sistemas de salud. Recibimos datos en HL7 v2, FHIR R4, JSON y XML a través de webhooks HTTP, TCP dedicado o lectura de bases de datos.' },
       'BullMQ': { title: 'BullMQ + Colas de Procesamiento', body: 'Motor de colas basado en Node.js que garantiza procesamiento asíncrono, reintentos automáticos con backoff exponencial y circuit breaker por destino. Nunca se pierde un mensaje.' },
-      'Scripts': { title: 'Scripts & Transformers', body: 'Ejecutamos JavaScript en un sandbox aislado (isolated-vm) con timeout y límite de memoria. Soporta helpers nativos para HL7, FHIR, JSON y XML. La IA integrada puede generar, mejorar y depurar el código.' },
+      'Scripts': { title: 'Scripts & Transformers', body: 'Ejecutamos JavaScript en un sandbox aislado con timeout y límite de memoria. Soporta helpers nativos para HL7, FHIR, JSON y XML. La IA integrada puede generar, mejorar y depurar el código.' },
       'Destinos': { title: 'Destinos de Salida', body: 'Despachamos a HTTP, SOAP, TCP, bases de datos, archivos y otros canales. Conversión automática entre 12 rutas de formatos (HL7↔FHIR↔JSON↔XML). Templates con variables del sistema y personalizadas.' },
       'WebSocket': { title: 'WebSocket Streaming', body: 'Trazabilidad en tiempo real vía WebSocket. Suscripción por canal para ver cada mensaje procesándose en vivo. Fallback automático a HTTP polling si el WebSocket no está disponible.' },
       'Frontend': { title: 'Frontend Multiplataforma', body: 'Interfaz web responsive que funciona en cualquier dispositivo. Editor Monaco para scripts, panel de variables, carga de muestras HL7/JSON/XML, dry-run para probar transformaciones y dashboards de monitoreo.' }
@@ -331,7 +343,7 @@
     var samples = {
       JSON: '{\n  "patientId": "CC1234567890",\n  "firstName": "Juan Carlos",\n  "lastName": "Paciente",\n  "birthDate": "1990-01-15",\n  "gender": "M",\n  "labOrders": [\n    { "code": "718-7", "name": "Hemoglobina" },\n    { "code": "2345-7", "name": "Glucosa en ayunas" },\n    { "code": "2093-3", "name": "Colesterol total" }\n  ],\n  "physician": "Dr. María García",\n  "facility": "Hospital Central — UCI 101"\n}',
       HL7_V2: 'MSH|^~\\&|VITALBOX|MEDELLIN|HOSPITAL|BOGOTA|202407141200||ORM^O01|MSG-001|P|2.5\nPID|1||CC1234567890^^^CO||PACIENTE^JUAN CARLOS||19900115|M|||CL 67 #52-20^^MEDELLIN\nOBR|1||LAB001^HEMOGLOBINA|L|||202407141200\nOBR|2||LAB002^GLUCOSA AYUNAS|L|||202407141200\nOBR|3||LAB003^COLESTEROL TOTAL|L|||202407141200',
-      FHIR_R4: '{\n  "resourceType": "Bundle",\n  "type": "message",\n  "entry": [{\n    "resource": {\n      "resourceType": "Patient",\n      "identifier": [{"value": "CC1234567890"}],\n      "name": [{"family": "Paciente","given": ["Juan Carlos"]}],\n      "birthDate": "1990-01-15",\n      "gender": "male"\n    }\n  },{\n    "resource": {\n      "resourceType": "ServiceRequest",\n      "code": {"coding": [{"code": "718-7","display": "Hemoglobina"}]}\n    }\n  }]\n}'
+      FHIR_R4: '{\n  "resourceType": "Bundle",\n  "type": "collection",\n  "entry": [{\n    "fullUrl": "urn:uuid:1",\n    "resource": {\n      "resourceType": "Patient",\n      "identifier": [{"value": "CC1234567890"}],\n      "name": [{"family": "Paciente","given": ["Juan Carlos"]}],\n      "birthDate": "1990-01-15",\n      "gender": "male"\n    }\n  },{\n    "fullUrl": "urn:uuid:2",\n    "resource": {\n      "resourceType": "ServiceRequest",\n      "code": {"coding": [{"code": "718-7","display": "Hemoglobina"}]}\n    }\n  }]\n}'
     };
 
     var traceTemplate = function (inF, outF, elapsed) {
@@ -507,10 +519,35 @@ function errorAlert() {
     if (activeNode) activeNode.classList.remove('active');
     var node = hub.querySelector('[data-node="' + nodeName + '"]');
     if (node) { node.classList.add('active'); activeNode = node; }
+
+    positionDetail(node);
+  }
+
+  function positionDetail(node) {
+    if (window.innerWidth <= 992) return;
+    var hubRect = hub.getBoundingClientRect();
+    var nodeRect = node.getBoundingClientRect();
+    var relLeft = nodeRect.left - hubRect.left;
+    var relTop = nodeRect.top - hubRect.top;
+    var nodeCenterX = relLeft + nodeRect.width / 2;
+    var hubCenterX = hubRect.width / 2;
+    var gap = 14;
+    detailPanel.style.transform = 'translateY(-50%)';
+    detailPanel.style.top = (relTop + nodeRect.height / 2) + 'px';
+    detailPanel.style.right = 'auto';
+    if (nodeCenterX > hubCenterX) {
+      detailPanel.style.left = (relLeft - gap - 240) + 'px';
+    } else {
+      detailPanel.style.left = (relLeft + nodeRect.width + gap) + 'px';
+    }
   }
 
   function hideDetail() {
     detailPanel.classList.remove('visible');
+    detailPanel.style.top = '';
+    detailPanel.style.left = '';
+    detailPanel.style.right = '';
+    detailPanel.style.transform = '';
     if (activeNode) { activeNode.classList.remove('active'); activeNode = null; }
   }
 
@@ -641,7 +678,21 @@ function errorAlert() {
   var nodes = hub.querySelectorAll('.arch-node');
   if (!svg || !linesGroup || !centerEl) return;
 
-  var lineColors = ['rgba(0,134,229,0.35)', 'rgba(120,18,238,0.35)', 'rgba(45,237,252,0.35)', 'rgba(244,126,32,0.35)', 'rgba(0,134,229,0.35)', 'rgba(120,18,238,0.35)'];
+  var nodeColors = {
+    'node-his': 'rgba(45,237,252,0.45)',
+    'node-legacy': 'rgba(120,18,238,0.45)',
+    'node-iot': 'rgba(244,126,32,0.45)',
+    'node-ihce': 'rgba(0,134,229,0.45)',
+    'node-mipres': 'rgba(120,18,238,0.45)',
+    'node-pacientes': 'rgba(45,237,252,0.45)'
+  };
+
+  function nodeLineColor(node) {
+    for (var cls in nodeColors) {
+      if (node.classList.contains(cls)) return nodeColors[cls];
+    }
+    return 'rgba(0,134,229,0.35)';
+  }
 
   function drawLines() {
     var svgRect = svg.getBoundingClientRect();
@@ -653,7 +704,7 @@ function errorAlert() {
 
     while (linesGroup.firstChild) linesGroup.removeChild(linesGroup.firstChild);
 
-    nodes.forEach(function(node, i) {
+    nodes.forEach(function(node) {
       var nodeRect = node.getBoundingClientRect();
       var nx = (nodeRect.left - svgRect.left) + nodeRect.width / 2;
       var ny = (nodeRect.top - svgRect.top) + nodeRect.height / 2;
@@ -664,7 +715,7 @@ function errorAlert() {
       line.setAttribute('x2', nx);
       line.setAttribute('y2', ny);
       line.classList.add('arch-line');
-      line.style.stroke = lineColors[i % lineColors.length];
+      line.style.stroke = nodeLineColor(node);
       linesGroup.appendChild(line);
     });
   }
@@ -672,6 +723,260 @@ function errorAlert() {
   drawLines();
   window.addEventListener('resize', function() {
     requestAnimationFrame(drawLines);
+  });
+})();
+
+// ========================================
+// MOTOR ARCHITECTURE — Interactive Hub
+// ========================================
+(function () {
+  var hub = document.getElementById('motorArch');
+  if (!hub) return;
+
+  var svg = hub.querySelector('.arch-hub-svg');
+  var linesGroup = document.getElementById('motorArchLines');
+  var centerEl = document.getElementById('motorHubCenter');
+  var nodes = hub.querySelectorAll('.arch-node');
+  var detailPanel = document.getElementById('motorArchDetail');
+  var detailTitle = document.getElementById('motorArchDetailTitle');
+  var detailBody = document.getElementById('motorArchDetailBody');
+  var detailClose = document.getElementById('motorArchDetailClose');
+
+  if (!svg || !linesGroup || !centerEl || !detailPanel) return;
+
+  var nodeDetails = {
+    'motor-his': {
+      title: 'HIS / Sistemas Clínicos',
+      body: 'Gomedisys, Tharsis y más sistemas clínicos se conectan al motor a través de conectores REST, SOAP o HL7. El motor normaliza los datos entrantes al formato canónico interno antes de cualquier procesamiento.'
+    },
+    'motor-legacy': {
+      title: 'Colas de Mensajes',
+      body: 'Procesamiento asíncrono basado en colas persistentes. Los mensajes entrantes se encolan y procesan en orden, garantizando entrega incluso ante fallos transitorios del destino.'
+    },
+    'motor-iot': {
+      title: 'Scripts & Transformers',
+      body: 'Sandbox seguro de JavaScript con timeout y memory limit. Los scripts de transformación, filtrado y enriquecimiento se ejecutan sin comprometer el núcleo del motor.'
+    },
+    'motor-ihce': {
+      title: 'Destinos',
+      body: 'Los mensajes procesados se envían a sus destinos configurados: HTTP(S), TCP, bases de datos, SOAP Web Services o FHIR R4, con circuit breaker y reintentos automáticos.'
+    },
+    'motor-mipres': {
+      title: 'WebSocket Streaming',
+      body: 'Trazabilidad en vivo de cada mensaje que fluye por el motor. Los operadores ven en tiempo real el estado de cada transacción sin necesidad de refrescar.'
+    },
+    'motor-pacientes': {
+      title: 'Frontend web y móvil',
+      body: 'Interfaz de administración accesible desde web, dispositivos móviles y desktop. Gestión completa de canales, monitoreo y configuración desde cualquier lugar.'
+    }
+  };
+
+  function nodeLineColor(node) {
+    var clsMap = {
+      'node-his': 'rgba(45,237,252,0.45)',
+      'node-legacy': 'rgba(120,18,238,0.45)',
+      'node-iot': 'rgba(244,126,32,0.45)',
+      'node-ihce': 'rgba(0,134,229,0.45)',
+      'node-mipres': 'rgba(120,18,238,0.45)',
+      'node-pacientes': 'rgba(45,237,252,0.45)'
+    };
+    for (var cls in clsMap) {
+      if (node.classList.contains(cls)) return clsMap[cls];
+    }
+    return 'rgba(0,134,229,0.35)';
+  }
+
+  function drawLines() {
+    var svgRect = svg.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + svgRect.width + ' ' + svgRect.height);
+
+    var centerRect = centerEl.getBoundingClientRect();
+    var cx = (centerRect.left - svgRect.left) + centerRect.width / 2;
+    var cy = (centerRect.top - svgRect.top) + centerRect.height / 2;
+
+    while (linesGroup.firstChild) linesGroup.removeChild(linesGroup.firstChild);
+
+    nodes.forEach(function(node) {
+      var nodeRect = node.getBoundingClientRect();
+      var nx = (nodeRect.left - svgRect.left) + nodeRect.width / 2;
+      var ny = (nodeRect.top - svgRect.top) + nodeRect.height / 2;
+
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', cx);
+      line.setAttribute('y1', cy);
+      line.setAttribute('x2', nx);
+      line.setAttribute('y2', ny);
+      line.classList.add('arch-line');
+      line.style.stroke = nodeLineColor(node);
+      linesGroup.appendChild(line);
+    });
+  }
+
+  var activeNode = null;
+
+  function positionDetail(node) {
+    if (window.innerWidth <= 992) return;
+    var hubRect = hub.getBoundingClientRect();
+    var nodeRect = node.getBoundingClientRect();
+    var relLeft = nodeRect.left - hubRect.left;
+    var relTop = nodeRect.top - hubRect.top;
+    var nodeCenterX = relLeft + nodeRect.width / 2;
+    var hubCenterX = hubRect.width / 2;
+    var gap = 14;
+    detailPanel.style.transform = 'translateY(-50%)';
+    detailPanel.style.top = (relTop + nodeRect.height / 2) + 'px';
+    detailPanel.style.right = 'auto';
+    if (nodeCenterX > hubCenterX) {
+      detailPanel.style.left = (relLeft - gap - 240) + 'px';
+    } else {
+      detailPanel.style.left = (relLeft + nodeRect.width + gap) + 'px';
+    }
+  }
+
+  function showDetail(nodeName) {
+    var detail = nodeDetails[nodeName];
+    if (!detail) return;
+    detailTitle.textContent = detail.title;
+    detailBody.textContent = detail.body;
+    detailPanel.classList.add('visible');
+
+    if (activeNode) activeNode.classList.remove('active');
+    var node = hub.querySelector('[data-node="' + nodeName + '"]');
+    if (node) { node.classList.add('active'); activeNode = node; positionDetail(node); }
+  }
+
+  function hideDetail() {
+    detailPanel.classList.remove('visible');
+    detailPanel.style.top = '';
+    detailPanel.style.left = '';
+    detailPanel.style.right = '';
+    detailPanel.style.transform = '';
+    if (activeNode) { activeNode.classList.remove('active'); activeNode = null; }
+  }
+
+  nodes.forEach(function(node) {
+    node.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var nodeName = node.getAttribute('data-node');
+      if (activeNode && node.classList.contains('active')) {
+        hideDetail();
+      } else {
+        showDetail(nodeName);
+      }
+    });
+  });
+
+  if (centerEl) {
+    centerEl.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hideDetail();
+    });
+  }
+
+  if (detailClose) {
+    detailClose.addEventListener('click', hideDetail);
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!hub.contains(e.target)) hideDetail();
+  });
+
+  drawLines();
+  window.addEventListener('resize', function() {
+    requestAnimationFrame(drawLines);
+  });
+})();
+
+// ========================================
+// REPOSITORIO HUB — Click info dialogs
+// ========================================
+(function () {
+  var hub = document.getElementById('repoHub');
+  if (!hub) return;
+
+  var nodes = hub.querySelectorAll('.hub-node');
+  var detailPanel = document.getElementById('repoHubDetail');
+  var detailTitle = document.getElementById('repoHubDetailTitle');
+  var detailBody = document.getElementById('repoHubDetailBody');
+  var detailClose = document.getElementById('repoHubDetailClose');
+
+  if (!detailPanel) return;
+
+  var nodeDetails = {
+    externos: {
+      title: 'Sistemas Externos',
+      body: 'Conexi\u00F3n con laboratorios, farmacias, aseguradoras y sistemas de gobierno a trav\u00E9s de HL7 v2.x, FHIR R4 y APIs REST. Toda la interoperabilidad del ecosistema confluye en Vitalbox Health como repositorio central.'
+    },
+    pacientes: {
+      title: 'Pacientes',
+      body: 'Cada persona tiene su Perfil de Vida Digital (PHR) con historial cl\u00EDnico completo, signos vitales, alergias, medicamentos, ex\u00E1menes y documentos. Accesible desde cualquier dispositivo, incluso sin conexi\u00F3n.'
+    },
+    ips: {
+      title: 'IPS / Instituciones',
+      body: 'Gesti\u00F3n cl\u00EDnica integral (EHR) para instituciones de salud: historia cl\u00EDnica, agendamiento, facturaci\u00F3n, autorizaciones y reportes. Datos centralizados y disponibles en tiempo real para todo el equipo asistencial.'
+    }
+  };
+
+  var activeNode = null;
+
+  function positionDetail(node) {
+    if (window.innerWidth <= 768) return;
+    var hubRect = hub.getBoundingClientRect();
+    var nodeRect = node.getBoundingClientRect();
+    var relLeft = nodeRect.left - hubRect.left;
+    var relTop = nodeRect.top - hubRect.top;
+    var nodeCenterX = relLeft + nodeRect.width / 2;
+    var hubCenterX = hubRect.width / 2;
+    var gap = 14;
+    detailPanel.style.transform = 'translateY(-50%)';
+    detailPanel.style.top = (relTop + nodeRect.height / 2) + 'px';
+    detailPanel.style.right = 'auto';
+    if (nodeCenterX > hubCenterX) {
+      detailPanel.style.left = (relLeft - gap - 240) + 'px';
+    } else {
+      detailPanel.style.left = (relLeft + nodeRect.width + gap) + 'px';
+    }
+  }
+
+  function showDetail(nodeName) {
+    var detail = nodeDetails[nodeName];
+    if (!detail) return;
+    detailTitle.textContent = detail.title;
+    detailBody.textContent = detail.body;
+    detailPanel.classList.add('visible');
+
+    if (activeNode) activeNode.classList.remove('active');
+    var node = hub.querySelector('[data-repo-node="' + nodeName + '"]');
+    if (node) { node.classList.add('active'); activeNode = node; positionDetail(node); }
+  }
+
+  function hideDetail() {
+    detailPanel.classList.remove('visible');
+    detailPanel.style.top = '';
+    detailPanel.style.left = '';
+    detailPanel.style.right = '';
+    detailPanel.style.transform = '';
+    if (activeNode) { activeNode.classList.remove('active'); activeNode = null; }
+  }
+
+  nodes.forEach(function(node) {
+    node.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var nodeName = node.getAttribute('data-repo-node');
+      if (activeNode && node === activeNode) {
+        hideDetail();
+      } else {
+        showDetail(nodeName);
+      }
+    });
+  });
+
+  if (detailClose) {
+    detailClose.addEventListener('click', hideDetail);
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!hub.contains(e.target)) hideDetail();
   });
 })();
 
@@ -703,7 +1008,7 @@ function errorAlert() {
       result: '<div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-hospital-user"></i> Paciente</div><div class="hl7-card-value">Juliana Jaramillo</div><div class="hl7-card-sub">CC 9876543210 \u00B7 Nacimiento: 20/02/1985 \u00B7 Sexo: Femenino</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-vial-circle-check"></i> Resultado #1 \u2014 HEMOGLOBINA</div><div class="hl7-card-value">14.2 g/dL <span style="display:inline-block;background:rgba(126,231,135,0.15);color:#7ee787;padding:2px 10px;border-radius:10px;font-size:0.75rem;margin-left:8px;">Normal</span></div><div class="hl7-card-sub">Rango de referencia: 13.0 \u2014 17.0 g/dL</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-vial-circle-check"></i> Resultado #2 \u2014 GLUCOSA</div><div class="hl7-card-value">92 mg/dL <span style="display:inline-block;background:rgba(126,231,135,0.15);color:#7ee787;padding:2px 10px;border-radius:10px;font-size:0.75rem;margin-left:8px;">Normal</span></div><div class="hl7-card-sub">Rango de referencia: 70 \u2014 100 mg/dL</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-triangle-exclamation" style="color:var(--orange);"></i> Resultado #3 \u2014 COLESTEROL TOTAL</div><div class="hl7-card-value">210 mg/dL <span style="display:inline-block;background:rgba(244,126,32,0.15);color:var(--orange);padding:2px 10px;border-radius:10px;font-size:0.75rem;margin-left:8px;">Alto</span></div><div class="hl7-card-sub">Rango de referencia: <125 mg/dL \u00B7 Nota: COLESTEROL ELEVADO \u2014 VALORAR DIETA Y EJERCICIO</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-clock"></i> Procesado</div><div class="hl7-card-value">27/06/2024 16:00 \u2014 ORU^R01</div><div class="hl7-card-sub">Resultados finales \u00B7 Estado: Completado</div></div>'
     },
     fhir: {
-      code: '<span class="hl7-comment">// RDA-consulta-externa.fhir.json</span>\n<span class="hl7-comment">// Recurso FHIR R4 — Perfil colombiano IG v0.8.1</span>\n{\n  <span class="hl7-field">"resourceType"</span>: <span class="hl7-value">"Bundle"</span>,\n  <span class="hl7-field">"type"</span>: <span class="hl7-value">"document"</span>,\n  <span class="hl7-field">"entry"</span>: [{\n    <span class="hl7-field">"resource"</span>: {\n      <span class="hl7-field">"resourceType"</span>: <span class="hl7-value">"Patient"</span>,\n      <span class="hl7-field">"identifier"</span>: [{\n        <span class="hl7-field">"system"</span>: <span class="hl7-value">"urn:oid:2.16.840.1.113883"</span>,\n        <span class="hl7-field">"value"</span>: <span class="hl7-value">"CC-1234567890"</span>\n      }],\n      <span class="hl7-field">"name"</span>: [{\n        <span class="hl7-field">"family"</span>: <span class="hl7-value">"Romero"</span>,\n        <span class="hl7-field">"given"</span>: [<span class="hl7-value">"Edward"</span>]\n      }],\n      <span class="hl7-field">"birthDate"</span>: <span class="hl7-value">"1990-01-15"</span>,\n      <span class="hl7-field">"gender"</span>: <span class="hl7-value">"male"</span>,\n      <span class="hl7-comment">// Terminolog\u00EDa SINCO -- Minsalud</span>\n      <span class="hl7-field">"extension"</span>: [{\n        <span class="hl7-field">"url"</span>: <span class="hl7-value">"codigo-municipio"</span>,\n        <span class="hl7-field">"valueCode"</span>: <span class="hl7-value">"05001"</span>\n      }]\n    }\n  }, {\n    <span class="hl7-field">"resource"</span>: {\n      <span class="hl7-field">"resourceType"</span>: <span class="hl7-value">"Encounter"</span>,\n      <span class="hl7-field">"class"</span>: <span class="hl7-value">"AMB"</span>,\n      <span class="hl7-field">"type"</span>: [{\n        <span class="hl7-field">"coding"</span>: [{\n          <span class="hl7-field">"system"</span>: <span class="hl7-value">"CUPS"</span>,\n          <span class="hl7-field">"code"</span>: <span class="hl7-value">"890201"</span>,\n          <span class="hl7-field">"display"</span>: <span class="hl7-value">"Consulta ext."</span>\n        }]\n      }],\n      <span class="hl7-comment">// Diagn\u00F3stico CIE-10</span>\n      <span class="hl7-field">"reasonCode"</span>: [{\n        <span class="hl7-field">"coding"</span>: [{\n          <span class="hl7-field">"system"</span>: <span class="hl7-value">"CIE-10"</span>,\n          <span class="hl7-field">"code"</span>: <span class="hl7-value">"I10"</span>,\n          <span class="hl7-field">"display"</span>: <span class="hl7-value">"Hipertensi\u00F3n"</span>\n        }]\n      }],\n      <span class="hl7-field">"period"</span>: {\n        <span class="hl7-field">"start"</span>: <span class="hl7-value">"2024-06-27T12:00:00"</span>\n      }\n    }\n  }]\n}',
+      code: '<span class="hl7-comment">// RDA-consulta-externa.fhir.json</span>\n<span class="hl7-comment">// Recurso FHIR R4 — Perfil colombiano IG v0.8.1</span>\n{\n  <span class="hl7-field">"resourceType"</span>: <span class="hl7-value">"Bundle"</span>,\n  <span class="hl7-field">"type"</span>: <span class="hl7-value">"collection"</span>,\n  <span class="hl7-field">"entry"</span>: [{\n    <span class="hl7-field">"fullUrl"</span>: <span class="hl7-value">"urn:uuid:1"</span>,\n    <span class="hl7-field">"resource"</span>: {\n      <span class="hl7-field">"resourceType"</span>: <span class="hl7-value">"Patient"</span>,\n      <span class="hl7-field">"identifier"</span>: [{\n        <span class="hl7-field">"system"</span>: <span class="hl7-value">"urn:oid:2.16.840.1.113883"</span>,\n        <span class="hl7-field">"value"</span>: <span class="hl7-value">"CC-1234567890"</span>\n      }],\n      <span class="hl7-field">"name"</span>: [{\n        <span class="hl7-field">"family"</span>: <span class="hl7-value">"Romero"</span>,\n        <span class="hl7-field">"given"</span>: [<span class="hl7-value">"Edward"</span>]\n      }],\n      <span class="hl7-field">"birthDate"</span>: <span class="hl7-value">"1990-01-15"</span>,\n      <span class="hl7-field">"gender"</span>: <span class="hl7-value">"male"</span>,\n      <span class="hl7-comment">// Terminolog\u00EDa SINCO -- Minsalud</span>\n      <span class="hl7-field">"extension"</span>: [{\n        <span class="hl7-field">"url"</span>: <span class="hl7-value">"https://fhir.minsalud.gov.co/StructureDefinition/codigo-municipio"</span>,\n        <span class="hl7-field">"valueCode"</span>: <span class="hl7-value">"05001"</span>\n      }]\n    }\n  }, {\n    <span class="hl7-field">"fullUrl"</span>: <span class="hl7-value">"urn:uuid:2"</span>,\n    <span class="hl7-field">"resource"</span>: {\n      <span class="hl7-field">"resourceType"</span>: <span class="hl7-value">"Encounter"</span>,\n      <span class="hl7-field">"class"</span>: <span class="hl7-value">"AMB"</span>,\n      <span class="hl7-field">"type"</span>: [{\n        <span class="hl7-field">"coding"</span>: [{\n          <span class="hl7-field">"system"</span>:             <span class="hl7-value">"urn:oid:2.16.840.1.113883.6.96"</span>,\n          <span class="hl7-field">"code"</span>: <span class="hl7-value">"890201"</span>,\n          <span class="hl7-field">"display"</span>: <span class="hl7-value">"Consulta ext."</span>\n        }]\n      }],\n      <span class="hl7-comment">// Diagn\u00F3stico CIE-10</span>\n      <span class="hl7-field">"reasonCode"</span>: [{\n        <span class="hl7-field">"coding"</span>: [{\n          <span class="hl7-field">"system"</span>:             <span class="hl7-value">"http://hl7.org/fhir/sid/icd-10"</span>,\n          <span class="hl7-field">"code"</span>: <span class="hl7-value">"I10"</span>,\n          <span class="hl7-field">"display"</span>: <span class="hl7-value">"Hipertensi\u00F3n"</span>\n        }]\n      }],\n      <span class="hl7-field">"period"</span>: {\n        <span class="hl7-field">"start"</span>: <span class="hl7-value">"2024-06-27T12:00:00"</span>\n      }\n    }\n  }]\n}',
       result: '<div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-circle-check" style="color:#7ee787;"></i> Estructura FHIR R4</div><div class="hl7-card-value">Bundle v\u00E1lido — Perfil colombiano IG v0.8.1</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-circle-check" style="color:#7ee787;"></i> Terminolog\u00EDas</div><div class="hl7-card-value">CIE-10: I10 (Hipertensi\u00F3n) · CUPS: 890201 (Consulta ext.)</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-circle-check" style="color:#7ee787;"></i> Datos demogr\u00E1ficos</div><div class="hl7-card-value">Edward Romero · CC 1234567890 · Nac: 15/01/1990 · M · Medell\u00EDn (05001)</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-circle-check" style="color:#7ee787;"></i> Seguridad y firma</div><div class="hl7-card-value">Recurso firmado digitalmente · No repudio</div></div><div class="hl7-result-card"><div class="hl7-card-label"><i class="fa-solid fa-check-double" style="color:var(--cyan);"></i> Resultado de validaci\u00F3n</div><div class="hl7-card-value" style="color:#7ee787;font-weight:600;">RDA v\u00E1lido — Listo para transmitir a la IHCE</div><div class="hl7-card-sub">4 de 4 verificaciones aprobadas · 0 errores</div></div>'
     }
   };
@@ -753,4 +1058,164 @@ function errorAlert() {
 
   // Initial load
   setTab('adt');
+})();
+
+// ========================================
+// UNIFIED HUB DIAGRAM — 3 Layers Interactive
+// ========================================
+(function () {
+  var hub = document.getElementById('unifiedHub');
+  if (!hub) return;
+
+  var svg = hub.querySelector('.unified-hub-svg');
+  var linesGroup = document.getElementById('unifiedLines');
+  var centerEl = document.getElementById('unifiedCenter');
+  var nodes = hub.querySelectorAll('.unified-node');
+  var detailPanel = document.getElementById('unifiedDetail');
+  var detailTitle = document.getElementById('unifiedDetailTitle');
+  var detailBody = document.getElementById('unifiedDetailBody');
+  var detailClose = document.getElementById('unifiedDetailClose');
+
+  if (!svg || !linesGroup || !centerEl || !detailPanel) return;
+
+  var nodeDetails = {
+    'phr-pacientes': {
+      title: 'Pacientes — Perfil de Vida Digital',
+      body: 'Cada persona accede a su historial clínico completo, signos vitales, alergias, medicamentos, exámenes y documentos desde su dispositivo móvil o web. El PHR está siempre disponible, incluso sin conexión.'
+    },
+    'phr-app': {
+      title: 'App Móvil — iOS & Android',
+      body: 'Aplicación gratuita disponible en App Store y Google Play. Escanea documentos, organiza tus medicamentos, recibe recordatorios y lleva tu historia clínica siempre contigo.'
+    },
+    'ehr-ips': {
+      title: 'IPS / EHR — Historia Clínica Electrónica',
+      body: 'Gestión clínica integral para instituciones de salud: historias clínicas, agendamiento, facturación, autorizaciones y reportes. Datos centralizados y disponibles en tiempo real.'
+    },
+    'ehr-lab': {
+      title: 'Laboratorios — Resultados Clínicos',
+      body: 'Recepción de resultados de laboratorio granulares, PDFs y XML. Carga automática al perfil del paciente con codificación LOINC y CIE-10.'
+    },
+    'interop-fhir': {
+      title: 'Motor FHIR — HL7 · SOAP · REST',
+      body: 'Motor de integraciones que normaliza datos entre formatos propietarios y el estándar FHIR R4. Soporta HL7 v2.x, SOAP, REST, MLLP y más de 12 rutas de conversión automática.'
+    },
+    'interop-gov': {
+      title: 'Gobierno — IHCE · MIPRES · RDA',
+      body: 'Conexión directa con los sistemas del estado colombiano: RDA ante la IHCE (Res. 1888), prescripciones electrónicas MIPRES y consulta nacional de historias clínicas.'
+    },
+    'interop-farma': {
+      title: 'Farmacias — Dispensación',
+      body: 'Integración con sistemas de dispensación farmacéutica. Control de entregas, trazabilidad de medicamentos con codificación IUM y conexión con MIPRES para prescripciones.'
+    },
+    'interop-monitor': {
+      title: 'Monitoreo — 24/7 · Auditoría',
+      body: 'Monitoreo continuo de todos los procesos con más de 40 tablas de auditoría activas. Trazabilidad completa de cada transacción con logs auditables y reintentos automáticos.'
+    }
+  };
+
+  var layerColors = {
+    phr: 'rgba(45,237,252,0.5)',
+    ehr: 'rgba(0,134,229,0.5)',
+    interop: 'rgba(120,18,238,0.5)'
+  };
+
+  function drawLines() {
+    while (linesGroup.firstChild) linesGroup.removeChild(linesGroup.firstChild);
+
+    var hubRect = hub.getBoundingClientRect();
+    var svgRect = svg.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + svgRect.width + ' ' + svgRect.height);
+
+    var centerRect = centerEl.getBoundingClientRect();
+    var cx = (centerRect.left - svgRect.left) + centerRect.width / 2;
+    var cy = (centerRect.top - svgRect.top) + centerRect.height / 2;
+
+    nodes.forEach(function (node) {
+      var nodeRect = node.getBoundingClientRect();
+      var nx = (nodeRect.left - svgRect.left) + nodeRect.width / 2;
+      var ny = (nodeRect.top - svgRect.top) + nodeRect.height / 2;
+      var layer = node.getAttribute('data-layer') || 'interop';
+
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', cx);
+      line.setAttribute('y1', cy);
+      line.setAttribute('x2', nx);
+      line.setAttribute('y2', ny);
+      line.classList.add('unified-line', 'layer-' + layer);
+      linesGroup.appendChild(line);
+    });
+  }
+
+  var activeNode = null;
+
+  function positionDetail(node) {
+    if (window.innerWidth <= 768) return;
+    var hubRect = hub.getBoundingClientRect();
+    var nodeRect = node.getBoundingClientRect();
+    var relLeft = nodeRect.left - hubRect.left;
+    var relTop = nodeRect.top - hubRect.top;
+    var nodeCenterX = relLeft + nodeRect.width / 2;
+    var hubCenterX = hubRect.width / 2;
+    var gap = 8;
+
+    detailPanel.style.top = (relTop + nodeRect.height / 2) + 'px';
+    detailPanel.style.right = 'auto';
+    if (nodeCenterX > hubCenterX) {
+      detailPanel.style.left = (relLeft - gap - 220) + 'px';
+    } else {
+      detailPanel.style.left = (relLeft + nodeRect.width + gap) + 'px';
+    }
+  }
+
+  function showDetail(nodeName) {
+    var detail = nodeDetails[nodeName];
+    if (!detail) return;
+    detailTitle.textContent = detail.title;
+    detailBody.textContent = detail.body;
+    detailPanel.classList.add('visible');
+
+    if (activeNode) activeNode.classList.remove('active');
+    var node = hub.querySelector('[data-node="' + nodeName + '"]');
+    if (node) { node.classList.add('active'); activeNode = node; positionDetail(node); }
+  }
+
+  function hideDetail() {
+    detailPanel.classList.remove('visible');
+    detailPanel.style.top = '';
+    detailPanel.style.left = '';
+    detailPanel.style.right = '';
+    if (activeNode) { activeNode.classList.remove('active'); activeNode = null; }
+  }
+
+  nodes.forEach(function (node) {
+    node.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var nodeName = node.getAttribute('data-node');
+      if (activeNode && node.classList.contains('active')) {
+        hideDetail();
+      } else {
+        showDetail(nodeName);
+      }
+    });
+  });
+
+  if (centerEl) {
+    centerEl.addEventListener('click', function (e) {
+      e.stopPropagation();
+      hideDetail();
+    });
+  }
+
+  if (detailClose) {
+    detailClose.addEventListener('click', hideDetail);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!hub.contains(e.target)) hideDetail();
+  });
+
+  drawLines();
+  window.addEventListener('resize', function () {
+    requestAnimationFrame(drawLines);
+  });
 })();
